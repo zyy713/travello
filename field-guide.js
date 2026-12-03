@@ -1,0 +1,61 @@
+'use strict';
+const lands={festival:['Lilliput','The city festival','city'],harbor:['Brobdingnag','The harbor redesign','port'],academy:['Laputa','The floating academy','academy']};
+const encounters={
+ harbor:['At the giant harbor, crates pile up between the unloading ramp and the carts. The next ship is already alongside.',[
+ [0,'Follow a crate from ship to cart.','At the transfer point','The crate spends longer waiting for a cart than crossing the ramp. The crew marks the transfer point for a closer look.'],
+ [3,'Ask the crews how shifts hand over.','Between shifts','One crew counts crates. The next counts carts. Hearing both accounts reveals where the handover breaks down.'],
+ [1,'Sketch another route across the quay.','A route to discuss','The crew moves two carts along your sketch. A turn that looked clear on paper is too narrow for both.']]],
+ academy:['Two workshops on the floating island share a landing platform. Their trial flights are scheduled for the same hour.',[
+ [4,'Run a short trial with one glider.','A change in the wind','A short test reveals a crosswind. The workshops shift their launch windows around it.'],
+ [1,'Lay out two possible flight schedules.','Two timetables','Pilots compare the two schedules and find a shared landing window.'],
+ [5,'Agree on a landing checklist.','Clear to land','Both workshops now wait for the same signal before moving a glider.']]]};
+const axes=['Research','Design','Implementation','Communication','Openness','Standards'];
+const methods=['Observation','Planning','Prototyping','Communication','Experimentation','Standards'];
+const blank=()=>({term:1,current:'festival',records:{}});
+let journal=blank();try{const j=JSON.parse(localStorage.getItem('gulliver-journal-v1'));if(j&&lands[j.current]&&[1,2].includes(j.term)&&j.records&&typeof j.records==='object')journal=j}catch{}
+function persist(){try{localStorage.setItem('gulliver-journal-v1',JSON.stringify(journal))}catch{document.getElementById('storage-note').hidden=false}}
+const termName=t=>Number(t)===1?'Autumn':'Spring';
+const recordKey=()=>journal.current+'-'+journal.term;
+const current=()=>journal.records[recordKey()];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mark=k=>'<span aria-hidden="true" class="print" style="background-position-x:-'+48*k+'px"></span>';
+const link=(s,k,primary=false)=>'<a class="'+(primary?'primary':'map-link')+'" href="#'+k+'">'+s+'</a>';
+const title=(s,p='')=>'<h1>'+s+'</h1>'+(p?'<p class="deck">'+p+'</p>':'');
+function recordAction(land,letter){journal.current=land;const index='abc'.indexOf(letter);if(index<0)return;
+ const id=recordKey(),r=journal.records[id]??{};const method=land==='festival'?[0,3,2][index]:encounters[land][1][index][0];
+ const scores=[2,2,2,2,2,2];scores[method]=5;scores[(method+2)%6]=4;
+ journal.records[id]={...r,land,term:journal.term,letter,scores};persist();}
+function radar(scores){const pt=(i,r)=>[150+r*Math.sin(i*Math.PI/3),150-r*Math.cos(i*Math.PI/3)].join(',');
+ const poly=v=>v.map((r,i)=>pt(i,r)).join(' ');
+ return '<svg class="radar" role="img" aria-label="Six-axis token positions, clockwise from Research" viewBox="0 0 300 300">'+Array.from({length:6},(_,i)=>'<polygon points="'+poly(Array(6).fill((i+1)*20))+'" fill="none" stroke="#b6cbd2"/>').join('')+scores.map((n,i)=>'<path d="M150 150 L'+pt(i,120)+'" stroke="#94b3bf"/>').join('')+'<polygon points="'+poly(scores.map(n=>n*20))+'" fill="#85b9cb" fill-opacity=".3" stroke="#b83c30" stroke-width="2"/>'+scores.map((n,i)=>{const [cx,cy]=pt(i,n*20).split(',');return '<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="#b83c30"/>'}).join('')+'</svg>';}
+const scoresList=r=>'<ol class="scorelist">'+axes.map((a,i)=>'<li><span>'+a+'</span><strong>'+r.scores[i]+'</strong></li>').join('')+'</ol>';
+const el=id=>document.getElementById(id);
+el('term').value=journal.term;el('term').onchange=e=>{journal.term=Number(e.target.value);persist()};
+function guideRoute(key){
+ if(key==='festival'){journal.current='festival';persist()}
+ const field=el('field'),parts=key.split('-'),land=parts[0];let html='';
+ if(encounters[land]&&(parts.length===1||/^[abc]$/.test(parts[1]))){journal.current=land;persist();const [story,actions]=encounters[land],context=lands[land];
+ if(parts.length===1)html='<div class="encounter"><div>'+title(context[1],story)+'<div class="island-art '+context[2]+'"></div></div><div class="actions"><h2>What do you do first?</h2>'+actions.map(([m,action],i)=>'<a href="#'+land+'-'+'abc'[i]+'">'+mark(m)+'<b>'+'ABC'[i]+'</b>'+action+'</a>').join('')+'</div></div>';
+ else{field.innerHTML=outcomePage({heading:context[1],progress:context[0],options:actions.map(a=>[a[1],a[3]]),selected:'abc'.indexOf(parts[1]),back:land,final:true,image:land});bindActionPreview();
+ el('confirm-choice').onclick=()=>{recordAction(land,parts[1]);location.hash='results'};return true;}}
+
+ else if(key==='archive'){const rows=Object.entries(journal.records);html=title('Travel archive','Your choices and field notes, kept on this device.')+(rows.length?rows.map(([id,r])=>'<article class="ledger"><strong>'+lands[r.land][0]+' · '+termName(r.term)+'</strong><span>'+(r.submitted?'Field report filed':r.placed?'Board recorded':'Round recorded')+'</span>'+link('Open record','entry-'+id)+'</article>').join(''):'<p>Your first entry appears after a voyage choice.</p>')+link('Voyage map','map',true);}
+ else if(key.startsWith('entry-')&&journal.records[key.slice(6)]){const r=journal.records[key.slice(6)];journal.current=r.land;journal.term=r.term;el('term').value=r.term;persist();html=title(lands[r.land][0]+' · '+termName(r.term))+'<div class="encounter">'+radar(r.scores)+'<div>'+scoresList(r)+(r.submitted?'<h2>Field report</h2><p>'+esc(r.submitted.finding)+'</p><p>'+esc(r.submitted.next)+'</p>':'')+link('Compare semesters','compare',true)+'</div></div>';}
+ else if(['results','board','claim','task','notes','review','filed','compare','toolkit'].includes(key)){const r=current();if(!r || (['claim','toolkit','task','notes','review','filed'].includes(key)&&!(r.land==='harbor'&&r.placed))){html=title('Your voyage comes first','Complete a voyage and place the six tokens on your board.')+link('Voyage map','map',true);}
+ else if(key==='results'){const zh=['研究','设计','实施','沟通','开放性','规范'];
+ html=title('This round in six dimensions')+'<a href="#board" class="result-stage" aria-label="Open physical board guide · 查看实体沙盘指引"><img class="result-scenery" alt="" src="assets/'+r.land+'.png"><div class="result-board">'+radar(r.scores)+'</div><div class="placing-stage"></div><span class="board-caption">Physical board guide ↗ <small>实体沙盘指引</small></span></a><table class="dimension-strip"><caption>Score by dimension · 六维得分（0–6）</caption><thead><tr>'+axes.map((a,i)=>'<th scope="col">'+a+'<small>'+zh[i]+'</small></th>').join('')+'</tr></thead><tbody><tr>'+r.scores.map(v=>'<td>'+v+'</td>').join('')+'</tr></tbody></table>';}
+ else if(key==='board'){html=title('Set your physical board','Start at the top and work clockwise. Count outward from the center and place one token on each axis.')+'<div class="encounter">'+radar(r.scores)+'<div>'+scoresList(r)+'<button class="primary" id="placed">I placed all six tokens</button></div></div>';}
+ else if(key==='compare'){const one=journal.records[r.land+'-1'],two=journal.records[r.land+'-2'];html=title('Semester comparison',lands[r.land][0]+' · Autumn and spring')+(one&&two?'<table><thead><tr><th>Dimension</th><th>Autumn</th><th>Spring</th></tr></thead><tbody>'+axes.map((a,i)=>'<tr><td>'+a+'</td><td>'+one.scores[i]+'</td><td>'+two.scores[i]+'</td></tr>').join('')+'</tbody></table>':'<p>Complete the other semester in this country to compare the two rounds.</p>')+'<label class="fieldlabel">What would you approach differently?<textarea id="reflection">'+esc(r.reflection)+'</textarea></label>'+link('Back to archive','archive',true);}
+ else if(key==='claim'||key==='toolkit'){if(key==='toolkit')return false;html=title('Your field toolkit','You completed the harbor round. Six methods are now available for the same field assignment.')+link('Explore the methods','toolkit',true);}
+ else if(key==='task'){html=title('The lunchtime queue','Investigate one school lunch period. Find where the line slows, what happens there and one change worth testing.')+'<label class="fieldlabel">Field method<select id="selected-method">'+methods.map((m,i)=>'<option value="'+i+'" '+(i===(r.method??0)?'selected':'')+'>'+m+'</option>').join('')+'</select></label>'+link('Start field notes','notes',true);}
+ else if(key==='notes'){html=title('Field notes',methods[r.method??0]+' · The lunchtime queue')+'<form id="field-form">'+[['process','What did you observe?'],['finding','What did you discover?'],['next','What would you try next?']].map(([k,label])=>'<label class="fieldlabel">'+label+'<textarea required maxlength="2000" name="'+k+'">'+esc(r.draft?.[k])+'</textarea></label>').join('')+'<button class="primary">Review submission</button><small>Draft saved on this device as you write.</small></form>';}
+ else if(key==='review'&&r.draft?.finding){html=title('Review your field report',methods[r.method??0])+['process','finding','next'].map((k,i)=>'<article class="ledger"><strong>'+['Observation','Finding','Next step'][i]+'</strong><p>'+esc(r.draft[k])+'</p></article>').join('')+'<div class="action-pair"><button class="primary" id="submit-report">File in travel archive</button>'+link('Edit field notes','notes')+'</div>';}
+ else if(key==='filed'&&r.submitted){html=title('Filed in your archive','Your field report is saved with the Brobdingnag round.')+link('Open travel archive','archive',true);}
+ else html=title('Field report')+link('Continue field notes','notes',true);
+ }else return false;
+ field.innerHTML=link('Voyage map','map')+html;
+ const r=current();if(el('placed'))el('placed').onclick=()=>{r.placed=true;persist();location.hash=r.land==='harbor'?'claim':'archive'};
+ if(el('selected-method'))el('selected-method').onchange=e=>{r.method=Number(e.target.value);persist()};
+ if(el('field-form')){const form=el('field-form');form.oninput=()=>{r.draft=Object.fromEntries(new FormData(form));persist()};form.onsubmit=e=>{e.preventDefault();r.draft=Object.fromEntries(new FormData(form));persist();location.hash='review'};}
+ if(el('submit-report'))el('submit-report').onclick=()=>{r.submitted={...r.draft,method:r.method??0};persist();location.hash='filed'};
+ if(el('reflection'))el('reflection').oninput=e=>{r.reflection=e.target.value;persist()};return true;}

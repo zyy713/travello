@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="A career field guide inspired by Gulliver’s Travels. Design a traveler and explore three voyages through high school.">
+  <title>Journey · Gulliver’s Travels</title>
+  <link rel="stylesheet" href="journey.css">
+  <script defer src="lilliput-bank.js"></script>
+  <script defer src="outcomes.js"></script>
+  <script defer src="field-guide.js"></script>
+  <script defer src="lilliput.js"></script>
+  <script defer src="voyage-navigation.js"></script>
+  <script defer src="journey.js"></script>
+  <script defer src="bilingual.js"></script>
+</head>
+<body>
+<div class="shell">
+  <header class="mast">
+    <a class="brand" href="#home" aria-label="Gulliver’s Travels home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Gulliver’s Travels</span></a>
+    <span class="edition">Career field guide</span>
+    <nav aria-label="Main navigation"><a href="#home">Journey</a><a href="#wardrobe">Wardrobe</a><a href="#archive">Archive</a></nav>
+  </header>
+  <p id="storage-note" role="status" hidden>Device storage is unavailable. This visit will last until you close the page.</p><main>
+    <section id="home" aria-labelledby="home-title">
+      <div class="stage" id="landscape">
+        <div class="panorama" aria-hidden="true"></div>
+        <canvas class="traveler" id="traveler" width="540" height="540" role="img" aria-label="A shape-shifting traveler walks toward the next island."></canvas>
+        <div class="hero-copy">
+          <h1 id="home-title">Across <em>three worlds.</em></h1>
+          <p>Explore the choices you make in unfamiliar places.<br class="wide"> Start with a traveler of your own.</p>
+          <a class="primary" href="#wardrobe">Customize traveler</a>
+        </div>
+        <button id="motion" type="button" aria-pressed="false" aria-label="Pause walking animation"><i aria-hidden="true"></i><span>Pause</span></button>
+      </div>
+      <section class="route-list" aria-labelledby="itinerary-title">
+        <h2 id="itinerary-title">Voyage itinerary</h2>
+        <div class="voyage-atlas">
+          <svg class="atlas-course wide-course" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true"><path d="M 200 210 C 330 210 330 148 435 151 S 527 171 600 171 S 750 133 825 172 S 919 210 1000 210"/></svg>
+          <svg class="atlas-course tall-course" viewBox="0 0 64 600" preserveAspectRatio="none" aria-hidden="true"><path d="M 25 100 C 85 172 0 225 25 300 S 68 424 25 500"/></svg>
+          <ol class="atlas-stops">
+            <li><img src="assets/festival.png" alt="" loading="lazy"><i class="atlas-pin" aria-hidden="true"></i><div class="route-meta"><span>Year 1</span></div><h3>Lilliput</h3><p>Discover how you make choices.</p></li>
+            <li><img src="assets/harbor.png" alt="" loading="lazy"><i class="atlas-pin" aria-hidden="true"></i><div class="route-meta"><span>Year 2</span></div><h3>Brobdingnag</h3><p>Take a question into the field.</p></li>
+            <li><img src="assets/academy.png" alt="" loading="lazy"><i class="atlas-pin" aria-hidden="true"></i><div class="route-meta"><span>Year 3</span></div><h3>Laputa</h3><p>Reflect on how your choices have changed.</p></li>
+          </ol>
+        </div>
+      </section>
+    </section>
+    <section id="wardrobe" aria-labelledby="ward-title" hidden>
+      <div class="workbench">
+        <div class="editor" role="region" aria-labelledby="ward-title" tabindex="0">
+          <h1 id="ward-title">Traveler wardrobe</h1>
+          <p class="editor-intro">Choose the look you’ll take on your voyage.</p>
+          <div id="parts" class="parts"></div>
+          <div class="save-row"><button type="button" class="primary" id="save">Save traveler</button><button type="button" id="explore" class="primary" disabled>Start exploring</button><span id="status" role="status" aria-live="polite"></span></div>
+        </div>
+        <figure class="preview">
+          <div class="dressing-stage"><div class="room-art" aria-hidden="true"></div><canvas class="traveler" id="model" width="540" height="540" role="img" aria-label="Your traveler"></canvas></div>
+          <figcaption><span>Traveler preview</span><span class="look-name"></span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="map" class="voyage" hidden aria-labelledby="map-title">
+      <h1 id="map-title">Voyage map</h1><p class="deck">Three school years, three destinations. Your first stop is Lilliput.</p>
+      <label class="term">Semester <select id="term"><option value="1">Autumn</option><option value="2">Spring</option></select></label><ol class="islands">
+        <li><div class="island-art city"></div><small>Year 1</small><h2>Lilliput</h2><p>The city festival</p><a class="primary" href="#festival">Enter Lilliput</a></li>
+        <li><div class="island-art port"></div><small>Year 2</small><h2>Brobdingnag</h2><p>The harbor redesign</p><a class="primary" href="#harbor">Enter Brobdingnag</a></li>
+        <li><div class="island-art academy"></div><small>Year 3</small><h2>Laputa</h2><p>The floating academy</p><a class="primary" href="#academy">Enter Laputa</a></li>
+      </ol>
+    </section>
+    <section id="festival" class="voyage" hidden aria-labelledby="festival-title">
+      <a href="#map" class="map-link">Voyage map</a><div class="encounter">
+        <div><h1 id="festival-title">The city festival</h1><p class="deck">The parade is about to start. In Lilliput’s narrow square, a banner stretches across the only route for the floats. The musicians are already playing.</p><div class="island-art city"></div></div>
+        <div class="actions"><h2>What do you do first?</h2><a href="#festival-a"><span class="print" aria-hidden="true" style="background-position-x:-0px"></span><b>A</b> Walk the route to find a clear passage.</a><a href="#festival-b"><span class="print" aria-hidden="true" style="background-position-x:-144px"></span><b>B</b> Ask the banner makers what can move.</a><a href="#festival-c"><span class="print" aria-hidden="true" style="background-position-x:-96px"></span><b>C</b> Try turning the first float sideways.</a></div>
+      </div>
+    </section>
+    <section id="aftermath" class="voyage" hidden aria-labelledby="aftermath-title">
+      <div class="encounter"><div><small>Lilliput · The city festival</small><h1 id="aftermath-title"></h1><p class="deck" id="consequence"></p><div class="action-pair"><a class="primary" href="#results">Read this round</a><a class="map-link retry" href="#festival">Try another action</a></div></div><div class="island-art city"></div></div>
+    </section>
+    <section id="toolkit" class="voyage" hidden><div class="toolkit-print" role="img" aria-label="School lunch queue study"></div><a class="map-link" href="#map">Voyage map</a><h1>Field toolkit</h1><p class="deck">Year 2 · After your voyage, choose a method to investigate the lunchtime queue.</p><div class="method-list"><details name="method"><summary><span class="print" aria-hidden="true" style="background-position-x:-0px"></span>Observation</summary><p>Watch where the two lunch lines merge. Mark the first place people hesitate.</p></details><details name="method"><summary><span class="print" aria-hidden="true" style="background-position-x:-48px"></span>Planning</summary><p>Sketch two routes through the entrance. Compare where each queue would form.</p></details><details name="method"><summary><span class="print" aria-hidden="true" style="background-position-x:-96px"></span>Prototyping</summary><p>Make a paper sign and place it where students choose a line.</p></details><details name="method"><summary><span class="print" aria-hidden="true" style="background-position-x:-144px"></span>Communication</summary><p>Ask a student and a server how they know which queue to join.</p></details><details name="method"><summary><span class="print" aria-hidden="true" style="background-position-x:-192px"></span>Experimentation</summary><p>Move one sign for one lunch period. Compare the number of wrong turns.</p></details><details name="method"><summary><span class="print" aria-hidden="true" style="background-position-x:-240px"></span>Standards</summary><p>Define a clear route: everyone can identify their queue before reaching the junction.</p></details></div><a class="primary" href="#task">Open field assignment</a></section>
+    <section id="field" class="voyage" hidden></section>
+  </main>
+</div>
+</body>
+</html>
