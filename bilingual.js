@@ -2,6 +2,7 @@
 const translations = new Map(`Gulliver’s Travels|格列佛游记
 Career field guide|生涯探索手册
 Journey|旅程
+View progress|查看进度
 Wardrobe|更衣室
 Archive|旅行档案
 Across three worlds.|穿行三个国度
