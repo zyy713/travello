@@ -3,15 +3,7 @@ const faces = ['(^_^)','(・_・)','(・o・)','(>_<)','(T_T)','(¬_¬)','(￣�
 const faceNames = ['Smiling','Neutral','Surprised','Wincing','Tearful','Skeptical','Grinning','Delighted','Unimpressed','Dizzy','Cheerful','Content'];
 const options = {shape:['Circle','Square','Triangle'], pattern:['Stripes','Dots','Checks','Plain white'], face:faces};
 const labels = {shape:'Shape',pattern:'Pattern',face:'Expression'};
-const storageKey = 'gulliver-traveler-v2';
 let choice = {shape:0,pattern:0,face:0}, hasChoice=false;
-try {
-  const saved = JSON.parse(localStorage.getItem(storageKey));
-  if(saved && Object.keys(options).every(key=>Number.isInteger(saved[key]) && saved[key]>=0 && saved[key]<options[key].length)){
-    choice=saved;
-    hasChoice=true;
-  }
-} catch {}
 const $ = selector=>document.querySelector(selector);
 const traveler=$('#traveler'), model=$('#model'), stage=$('#landscape'), motion=$('#motion');
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -122,11 +114,7 @@ function setScenarioTraveler(page,key){
   thinker.dataset.pose=placing?'placing':writing?'writing':'thinking';
   thinker.className='thinking-traveler';thinker.setAttribute('aria-hidden','true');
   if(!thinker.parentNode)art.append(thinker);
-  thinkingLook={...choice};
-  try{
-    const saved=JSON.parse(localStorage.getItem(storageKey));
-    if(saved && Object.keys(options).every(k=>Number.isInteger(saved[k])&&saved[k]>=0&&saved[k]<options[k].length))thinkingLook=saved;
-  }catch{}
+  thinkingLook={...(savedLook ?? choice)};
   thinkingStart=performance.now();
 }
 function animateThinking(){
@@ -230,15 +218,17 @@ window.addEventListener('hashchange',()=>{route();const title=document.querySele
 motion.onclick=()=>{paused=!paused;sync()};document.addEventListener('visibilitychange',sync);
 reduceMotion.addEventListener('change',e=>{paused=e.matches;sync()});
 window.addEventListener('resize',()=>{measure();render()});
-let savedLook=hasChoice?{...choice}:null;
+let savedLook=null;
 function syncWardrobeActions(){
   const saved=savedLook&&Object.keys(options).every(k=>choice[k]===savedLook[k]);
   $('#save').disabled=Boolean(saved);$('#save').textContent=saved?'Saved':'Save traveler';
   $('#explore').disabled=!saved;
 }
 $('#explore').onclick=()=>{if(!$('#explore').disabled)location.hash='map';};
-$('#save').onclick=()=>{savedLook={...choice};try{localStorage.setItem(storageKey,JSON.stringify(choice));$('#status').textContent='Saved on this device.';}
-  catch{$('#status').textContent='Storage is unavailable. Your look will last for this visit.';}syncWardrobeActions();};
+$('#save').onclick=()=>{savedLook={...choice};$('#status').textContent='Saved for this visit.';syncWardrobeActions();};
+// Each new document starts a fresh demo, including a restored browser-history entry.
+if(location.hash) history.replaceState(null,'',location.pathname+location.search);
+window.addEventListener('pageshow',event=>{if(event.persisted) location.reload()});
 route();
 Promise.all(Object.entries({bodies:'assets/traveler-paper-bodies.png',stroke:'assets/limb-stroke-v4.png'}).map(async([key,url])=>{
   const img=new Image();img.src=url;await img.decode();assets[key]=img;

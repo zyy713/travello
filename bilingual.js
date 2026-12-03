@@ -24,7 +24,7 @@ Choose the look you’ll take on your voyage.|为这次旅程选一身装扮。
 Save traveler|保存形象
 Open voyage map|打开航行地图
 Traveler preview|形象预览
-Saved on this device.|已保存至此设备。
+Saved for this visit.|形象已保存，本次访问有效。
 Saved|已保存
 Shape|形状
 Circle|圆形
@@ -93,7 +93,7 @@ Planning|规划
 Prototyping|原型制作
 Experimentation|实验
 Travel archive|旅行档案
-Your choices and field notes, kept on this device.|回看保存在此设备上的选择与调研笔记。
+Your choices and field notes, from this visit.|回看本次探索中的选择与调研笔记。
 Your first entry appears after a voyage choice.|完成一次航行选择后，这里会出现第一份记录。
 Open record|打开记录
 Field report filed|调研报告已归档
@@ -136,7 +136,7 @@ What did you observe?|你观察到了什么？
 What did you discover?|你发现了什么？
 What would you try next?|下一步想尝试什么？
 Review submission|核对提交内容
-Draft saved on this device as you write.|草稿随写随存至此设备。
+Your draft is kept for this visit.|本次访问期间保留草稿。
 Review your field report|核对调研报告
 Finding|发现
 Next step|下一步

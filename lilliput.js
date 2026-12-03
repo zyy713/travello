@@ -54,9 +54,9 @@ function renderLilliput(key){
   if(feedback)el('confirm-choice').onclick=()=>{
     run.answers[i]=run.pending;run.pending=null;
     if(i===17){const scores=Array(6).fill(0);lilliputBank.forEach((item,k)=>{scores[item.axis]+=item.options[run.answers[k]].points;});
-      journal.records[recordKey()]={...current(),land:'festival',term:journal.term,scores,answers:[...run.answers]};persist();location.hash='results';}
-    else{run.index=i+1;persist();location.hash='festival';}
+      journal.records[recordKey()]={...current(),land:'festival',term:journal.term,scores,answers:[...run.answers]};location.hash='results';}
+    else{run.index=i+1;location.hash='festival';}
   };
-  else for(const a of field.querySelectorAll('[data-answer]'))a.onclick=()=>{run.pending=Number(a.dataset.answer);persist();};
-  persist();return true;
+  else for(const a of field.querySelectorAll('[data-answer]'))a.onclick=()=>{run.pending=Number(a.dataset.answer);};
+  return true;
 }

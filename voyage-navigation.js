@@ -12,7 +12,7 @@ function chapterStatus(land){
 function renderChapter(key){
   const land=chapterLand(key);
   if(!land||key!==land+'-index')return false;
-  journal.current=land;persist();const {items,done}=chapterStatus(land);
+  journal.current=land;const {items,done}=chapterStatus(land);
   el('field').innerHTML='<a class="map-link" href="#map">← Voyage map</a><h1>'+lands[land][0]+'</h1><p>Encounters · 情境目录　'+done+' / '+items.length+'</p><ol class="chapter-list">'+items.map(([en,zh],i)=>{
     const active=i===done, tag=active?'a':'div';
     return '<li><'+tag+(active?' href="#'+land+'" aria-current="step"':'')+'><b>'+String(i+1).padStart(2,'0')+'</b><span>'+esc(en)+'<small>'+esc(zh)+'</small></span><i>'+ (active?'Continue →':i<done?'✓':'—')+'</i></'+tag+'></li>';
@@ -30,7 +30,7 @@ function openVoyagePanel(kind){
   }else{
     dialog.insertAdjacentHTML('beforeend','<div class="panel-changing"><div>'+Object.entries(options).map(([k,v])=>'<fieldset><legend>'+labels[k]+'</legend>'+v.map((s,i)=>'<button data-part="'+k+'" data-value="'+i+'" aria-pressed="'+(look[k]===i)+'">'+esc(s)+'</button>').join('')+'</fieldset>').join('')+'</div><canvas width="540" height="540"></canvas></div><button class="primary panel-save">Save outfit <small>保存装扮</small></button>');
     dialog.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{look[b.dataset.part]=Number(b.dataset.value);dialog.querySelectorAll('[data-part]').forEach(t=>t.setAttribute('aria-pressed',look[t.dataset.part]===Number(t.dataset.value)));paint()});
-    dialog.querySelector('.panel-save').onclick=()=>{savedLook={...look};choice={...look};hasChoice=true;try{localStorage.setItem(storageKey,JSON.stringify(look))}catch{}thinkingLook={...look};animateThinking();updateOptions();syncWardrobeActions();dialog.close()};
+    dialog.querySelector('.panel-save').onclick=()=>{savedLook={...look};choice={...look};hasChoice=true;thinkingLook={...look};animateThinking();updateOptions();syncWardrobeActions();dialog.close()};
   }
   function paint(){if(ready)drawTraveler(dialog.querySelector('canvas'),look,0,true)}
   dialog.querySelector('.panel-close').onclick=()=>dialog.close();dialog.onclose=()=>dialog.remove();dialog.showModal();paint();if(!ready){const wait=setInterval(()=>{if(!dialog.open||ready){clearInterval(wait);if(dialog.open)paint()}},100)}
