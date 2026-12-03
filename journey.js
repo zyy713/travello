@@ -207,8 +207,8 @@ function route(){
   if(fieldPage && parentLand && !key.endsWith("-index")){const back=el("field").querySelector(":scope > .map-link,.outcome-nav > a");if(back){back.href="#"+parentLand+"-index";back.textContent="←";back.setAttribute("aria-label","Back to encounters · 返回题目目录");}}
   const page=fieldPage?'field':['wardrobe','festival','map','toolkit'].includes(key)?key:'home';
   for(const id of ['home','wardrobe','map','festival','aftermath','toolkit','field'])$('#'+id).hidden=id!==page;
-  document.title=(editing?'Wardrobe':page==='toolkit'?'Field toolkit':page==='map'?'Voyage map':page==='home'?'Journey':'The city festival')+' · Gulliver’s Travels';
-  if(fieldPage)document.title=$('#field h1').textContent+' · Gulliver’s Travels';
+  document.title=(editing?'Wardrobe':page==='toolkit'?'Field toolkit':page==='map'?'Voyage map':page==='home'?'Journey':'The city festival')+' · Travello';
+  if(fieldPage)document.title=$('#field h1').textContent+' · Travello';
   if(editing&&!hasChoice){choice={...pose.look};hasChoice=true;}
 
   document.querySelectorAll('nav a').forEach(a=>{if(a.hash===(['archive','compare','filed'].includes(key)||key.startsWith('entry-')?'#archive':editing?'#wardrobe':'#home'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});

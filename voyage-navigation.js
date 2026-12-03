@@ -29,7 +29,7 @@ function renderChapter(key){
 function openVoyagePanel(kind){
   const land=chapterLand(location.hash.slice(1))||journal.current,{items,done}=chapterStatus(land);
   const dialog=document.createElement('dialog');dialog.className='voyage-panel';dialog.setAttribute('aria-labelledby','panel-name');
-  dialog.innerHTML='<button class="panel-close" aria-label="Close · 关闭">×</button><h2 id="panel-name">'+(kind==='map'?lands[land][0]+' · Progress <small>查看进度</small>':'Wardrobe <small>更衣室</small>')+'</h2>';
+  dialog.innerHTML='<button class="panel-close" aria-label="Close · 关闭"></button><h2 id="panel-name">'+(kind==='map'?lands[land][0]+' · Progress <small>查看进度</small>':'Wardrobe <small>更衣室</small>')+'</h2>';
   document.body.append(dialog);const look={...(savedLook||choice)};
   if(kind==='map'){
     dialog.insertAdjacentHTML('beforeend',progressMap(items,done));

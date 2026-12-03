@@ -259,3 +259,66 @@ main:has(#wardrobe:not([hidden])),#wardrobe:not([hidden]){display:flex;flex-dire
 .stop-name{display:block;font-weight:600}.stop-name small{display:block;margin-top:4px;color:var(--muted);font-weight:400}
 .chapter-directory{width:min(100%,860px);margin:0 auto}.chapter-directory summary{width:fit-content;min-height:44px}
 .progress-atlas text{paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}
+
+/* The glyph and the ring share one center, independent of font metrics. */
+.panel-close,#action-preview form button{display:inline-grid;place-content:center;padding:0;width:40px;height:40px;border-radius:50%;font-size:0;line-height:1}
+.panel-close::before,.panel-close::after,#action-preview form button::before,#action-preview form button::after{content:"";grid-area:1/1;width:15px;height:2px;background:currentColor;transform:rotate(45deg)}
+.panel-close::after,#action-preview form button::after{transform:rotate(-45deg)}
+
+@media(min-width:900px){
+  .shell{padding-bottom:12px}
+  .mast{height:clamp(62px,8vh,80px)}
+  .voyage{padding-block:12px}
+  #field>h1,.outcome-nav,.voyage .encounter{margin-block:8px}
+  .voyage .deck,.encounter:has(.actions) .deck{margin-block:10px 14px}
+  .deck[data-zh]::after,.hero-copy p[data-zh]::after{margin-top:6px}
+  .lilliput-progress{margin-top:4px}
+  .encounter:has(.actions) .island-art,.outcome-page .outcome-plate{height:clamp(180px,calc(100dvh - 365px),480px);aspect-ratio:auto;background-size:contain;background-repeat:no-repeat}
+  .outcome-controls{margin-top:clamp(16px,4vh,42px)}
+  .islands{margin-top:12px}.islands .island-art{height:clamp(150px,29vh,290px);aspect-ratio:auto;background-size:contain;background-repeat:no-repeat}
+  .chapter-route{width:min(100%,860px,calc((100dvh - 324px)*2.16));margin:8px auto}
+  .chapter-directory{width:min(100%,860px,calc((100dvh - 324px)*2.16))}
+  .progress-atlas{margin:8px 0}
+  .result-stage{height:clamp(190px,calc(100dvh - 390px),460px)}
+  #field .dimension-strip{margin-block:12px 0}
+  .encounter>.radar{max-height:calc(100dvh - 310px)}
+  .scorelist{margin-bottom:12px}.scorelist li{padding-block:8px}
+  .toolkit-print,.editorial-plate{max-height:30vh;object-fit:contain}
+  .method-list summary{padding-block:8px}
+  #field .fieldlabel{margin-block:8px;gap:3px}
+  #field .fieldlabel textarea{min-height:60px;height:9vh}
+  .hero-copy{padding-top:14px}.hero-copy h1{font-size:clamp(50px,7vh,76px)}
+  .hero-copy p{font-size:17px;margin:6px 0 12px}
+  .stage{height:clamp(250px,40vh,430px)}
+  .route-list{padding-top:10px}.voyage-atlas{margin-top:4px}
+  .atlas-stops img{height:clamp(60px,calc(30vh - 126px),162px)}
+  .atlas-course{height:calc(clamp(60px,30vh - 126px,162px) + 30px)}
+  .route-list .atlas-stops li,.route-list .atlas-stops li:first-child{padding-block:6px}
+  .atlas-stops li:nth-child(2){top:-12px}
+  .atlas-stops .atlas-pin{margin:3px auto 5px}
+  .route-list .atlas-stops h3{font-size:32px;margin-block:3px}
+  .atlas-stops p{max-width:none;margin-top:4px}
+}
+.brand img{display:block;width:clamp(98px,14vw,195px);height:auto}
+@media(min-width:900px){
+  .result-stage{height:clamp(180px,calc(100dvh - 426px),460px)}
+  .chapter-route,.chapter-directory{width:min(100%,860px,calc((100dvh - 378px)*2.16))}
+  body[data-route="board"] .scorelist{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+  #field:has(#field-form) .fieldlabel{display:block}
+  #field-form .field-caption{display:inline-block}
+  #field-form .field-caption[data-zh]::after{display:inline;margin-left:10px}
+  #field-form textarea{display:block;width:100%;margin-top:3px}
+}
+@media(min-width:900px) and (max-height:810px){
+  .islands .island-art{height:clamp(120px,calc(100dvh - 528px),210px);margin-bottom:8px}
+  #field:has(#field-form) .editorial-plate{width:35%}
+  #field:has(#field-form) form{max-width:59%}
+  #field-form .fieldlabel{margin-block:4px}
+  #field-form .fieldlabel textarea{height:50px;min-height:50px}
+}
+@media(min-width:900px){body[data-route="board"] .encounter>.radar{max-height:calc(100dvh - 330px)}}
+@media(min-width:900px){
+  #wardrobe .editor{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;overflow:visible}
+  #wardrobe .parts{overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+  #wardrobe .save-row{padding-top:10px;margin-top:8px;border-top:1px solid var(--rule)}
+}
