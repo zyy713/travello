@@ -1,7 +1,10 @@
-function progressMap(items,done){
+function progressMap(items,done,destination){
     const pos=i=>{const row=Math.floor(i/6),col=i%6;return [62+(row%2?5-col:col)*102,65+row*90]};
     const points=Array.from({length:items.length+1},(_,i)=>i===18?[623,245]:pos(i));
-    const [x,y]=points[done];return ('<p>'+done+' / '+items.length+' completed</p><div class="progress-atlas"><svg viewBox="0 0 650 300" aria-label="Journey progress"><polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#78afc2" stroke-width="4"/><polyline points="'+points.slice(0,done+1).map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#b83c30" stroke-width="5"/>'+points.map(([cx,cy],i)=>'<circle cx="'+cx+'" cy="'+cy+'" r="7" fill="'+(i<=done?'#b83c30':'#78afc2')+'" stroke="none"/><text x="'+cx+'" y="'+(cy+24)+'" text-anchor="middle">'+(i===items.length?'✓':String(i+1).padStart(2,'0'))+'</text>').join('')+'</svg><canvas width="270" height="270" style="left:'+x/6.5+'%;top:'+y/3+'%"></canvas></div><strong>'+esc(items[done]?.[0]||'Round complete')+'</strong><small>'+esc(items[done]?.[1]||'本轮完成')+'</small>');
+    const [en,zh]=items[done]||['View results','查看结果'];
+    const label='<span class="stop-name" data-bilingual>'+esc(en)+'<small lang="zh">'+esc(zh)+'</small></span>';
+    const stop=destination?'<a class="current-stop" href="#'+destination+'">'+label+'<span aria-hidden="true">→</span></a>':label;
+    const [x,y]=points[done];return ('<p>'+done+' / '+items.length+' completed</p><div class="progress-atlas"><svg viewBox="0 0 650 300" aria-label="Journey progress"><polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#78afc2" stroke-width="4"/><polyline points="'+points.slice(0,done+1).map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#b83c30" stroke-width="5"/>'+points.map(([cx,cy],i)=>'<circle cx="'+cx+'" cy="'+cy+'" r="7" fill="'+(i<=done?'#b83c30':'#78afc2')+'" stroke="none"/><text x="'+cx+'" y="'+(cy+24)+'" text-anchor="middle">'+(i===items.length?'✓':String(i+1).padStart(2,'0'))+'</text>').join('')+'</svg><canvas width="270" height="270" style="left:'+x/6.5+'%;top:'+y/3+'%"></canvas></div>'+stop);
 }
 function chapterLand(key){
   if(key==='lilliput-feedback')return 'festival';
@@ -18,7 +21,7 @@ function renderChapter(key){
   const land=chapterLand(key);
   if(!land||key!==land+'-index')return false;
   journal.current=land;const {items,done}=chapterStatus(land);
-  el('field').innerHTML='<a class="map-link" href="#map">← Voyage map</a><h1>'+lands[land][0]+'</h1><section class="chapter-route">'+progressMap(items,done)+link(done===items.length?'View results':done?'Continue':'Start exploring',done===items.length?'results':land,true)+'</section><details class="chapter-directory"><summary>All encounters · 全部情境</summary><ol class="chapter-list">'+items.map(([en,zh],i)=>{
+  el('field').innerHTML='<a class="map-link" href="#map">← Voyage map</a><h1>'+lands[land][0]+'</h1><section class="chapter-route">'+progressMap(items,done,done===items.length?'results':land)+'</section><details class="chapter-directory"><summary>All encounters · 全部情境</summary><ol class="chapter-list">'+items.map(([en,zh],i)=>{
     const active=i===done, tag=active?'a':'div';
     return '<li><'+tag+(active?' href="#'+land+'" aria-current="step"':'')+'><b>'+String(i+1).padStart(2,'0')+'</b><span>'+esc(en)+'<small>'+esc(zh)+'</small></span><i>'+ (active?'Continue →':i<done?'✓':'—')+'</i></'+tag+'></li>';
   }).join('')+'</ol></details>';const canvas=el('field').querySelector('canvas');function paintRoute(){if(!canvas.isConnected)return;if(ready)drawTraveler(canvas,savedLook||choice,0,true);else if(!motion.disabled)setTimeout(paintRoute,100)}requestAnimationFrame(paintRoute);return true;

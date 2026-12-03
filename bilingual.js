@@ -165,7 +165,7 @@ function updateCaptions(){
   if(!scope)return;
   for(const root of [document.querySelector('header'),scope]){
     for(const el of root.querySelectorAll('h1,h2,h3,p,legend,label,button,a,strong,summary,td,th,small,span,option')){
-      if(el.matches('.print,.mark,.ledger p, [data-key="face"]')||el.closest('textarea'))continue;
+      if(el.matches('.print,.mark,.ledger p, [data-key="face"]')||el.closest('textarea,[data-bilingual]'))continue;
       if(el.matches('label')&&el.querySelector('select,textarea')&&!el.querySelector('.field-caption')){
         const caption=document.createElement('span');caption.className='field-caption';
         const node=[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(node){node.replaceWith(caption);caption.append(node);const zh=translation(node.textContent.trim());if(zh)caption.dataset.zh=zh;}
