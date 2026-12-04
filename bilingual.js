@@ -118,6 +118,7 @@ What would you approach differently?|下一次，你会换一种怎样的做法�
 Back to archive|返回档案
 Your field toolkit|你的调研工具包
 You completed the harbor round. Six methods are now available for the same field assignment.|港口之旅已完成。你可以从六种方法中选择一种，开展同一项现实调研。
+You unlocked six tools in the harbor. Take one to the school cafeteria and find out where the lunch queue slows down.|港口之旅已完成。带上一种调研工具，去食堂找出午餐队伍变慢的环节。
 Explore the methods|查看调研方法
 Field toolkit|调研工具包
 Your Year 2 field task is to find where the school lunch queue slows down. Explore the six methods below, then open the assignment to choose one.|高二实地任务：找出学校食堂排队最慢的环节。先了解下面六种方法，再进入任务选择一种开展调查。
@@ -179,7 +180,7 @@ function updateCaptions(){
   }
   const page=location.hash.slice(1);
   document.body.dataset.route=page;
-  const sidePages=['claim','task','notes','review','filed','archive','compare'];
+  const sidePages=['task','notes','review','filed','archive','compare'];
   const field=document.querySelector('#field');
   if(!field.hidden&&sidePages.includes(page)&&!field.querySelector('.editorial-plate')){
     const pic=document.createElement('img');pic.className='editorial-plate';pic.alt='';pic.src='assets/'+(page==='archive'||page==='compare'?journal.current:'lunch')+'.png';

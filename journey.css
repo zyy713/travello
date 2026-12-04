@@ -328,3 +328,11 @@ main:has(#wardrobe:not([hidden])),#wardrobe:not([hidden]){display:flex;flex-dire
 .fitting-booth::before{left:0;transform:scaleX(-1)}
 .fitting-booth::after{right:0}
 .panel-changing .fitting-booth canvas{position:absolute;bottom:-4%;left:6%;width:88%;height:auto}
+
+.claim-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:4%;min-height:min(68dvh,620px)}
+.claim-stage{position:relative;height:clamp(285px,54dvh,520px)}
+.claim-stage img{width:91%;height:100%;margin-left:9%;object-fit:contain}
+.claim-stage canvas.thinking-traveler{left:-6%;bottom:4%;width:44%;max-width:285px}
+.claim-methods{list-style:none;padding:0;margin:20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+.claim-methods li{display:flex;align-items:center;gap:10px}.claim-methods .print{flex:none}
+@media(max-width:760px){.claim-layout{grid-template-columns:1fr;gap:12px}.claim-stage{grid-row:1;height:clamp(190px,32dvh,280px)}}

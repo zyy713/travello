@@ -74,8 +74,15 @@ function drawTraveler(canvas,look,phase,rest,lift=0,thinking=null){
     ctx.save();ctx.filter='brightness(0.2)';ctx.drawImage(assets.bodies,...crop,135-w/2,bottom-h,w,h);
     ctx.filter='brightness(0) invert(1)';ctx.drawImage(assets.bodies,...crop,138-w/2,bottom-h+3,w-6,h-6);ctx.restore();
   }else ctx.drawImage(assets.bodies,...bodyWindows[look.pattern][look.shape],135-w/2,bottom-h,w,h);
-  const face=thinking ? (thinking.writing?'(•̀_•́)':'(・_・?)') : faces[look.face],x=143,y=bottom-h*(look.shape===2?.33:.52);
-  if(thinking?.placing){
+  const face=thinking?.equipped?'( •̀ᴗ•́ )':thinking ? (thinking.writing?'(•̀_•́)':'(・_・?)') : faces[look.face],x=143,y=bottom-h*(look.shape===2?.33:.52);
+  if(thinking?.equipped){
+    const elbow={x:179,y:175},hand={x:201,y:149};
+    ink(ctx,{x:160,y:155},elbow,4);ink(ctx,elbow,hand,4);
+    ctx.save();ctx.lineWidth=6;ctx.strokeStyle='#38403e';ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(hand.x,hand.y);ctx.lineTo(211,135);ctx.stroke();
+    ctx.fillStyle='#bfe2ea';ctx.beginPath();ctx.arc(220,119,19,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#b83c30';ctx.beginPath();ctx.arc(227,113,4,0,Math.PI*2);ctx.fill();ctx.restore();
+  }else if(thinking?.placing){
     const lift=thinking.rub*2, hand={x:216,y:109+lift};
     ink(ctx,{x:161,y:156},{x:192,y:153},4);ink(ctx,{x:192,y:153},hand,4);
     ctx.fillStyle='#b83c30';ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(hand.x+4,hand.y-3,7,0,Math.PI*2);ctx.fill();ctx.stroke();
@@ -108,10 +115,11 @@ function setScenarioTraveler(page,key){
   thinker=null;
   const writing=Boolean(document.querySelector('#'+page+' .outcome-page'));
   const placing=key==='results'&&document.querySelector('#'+page+' .placing-stage');
-  if(!placing&&!writing&&(!Object.hasOwn(lands,key)||!canEnter(key)||!document.querySelector('#'+page+' .actions')))return;
-  const art=placing||document.querySelector('#'+page+' .island-art');
+  const equipped=key==='claim'&&document.querySelector('#field .claim-stage');
+  if(!equipped&&!placing&&!writing&&(!Object.hasOwn(lands,key)||!canEnter(key)||!document.querySelector('#'+page+' .actions')))return;
+  const art=equipped||placing||document.querySelector('#'+page+' .island-art');
   thinker=art.querySelector('canvas')??document.createElement('canvas');
-  thinker.dataset.pose=placing?'placing':writing?'writing':'thinking';
+  thinker.dataset.pose=equipped?'equipped':placing?'placing':writing?'writing':'thinking';
   thinker.className='thinking-traveler';thinker.setAttribute('aria-hidden','true');
   if(!thinker.parentNode)art.append(thinker);
   thinkingLook={...(savedLook ?? choice)};
@@ -123,8 +131,8 @@ function animateThinking(){
   const elapsed=performance.now()-thinkingStart;
   const writing=thinker.dataset.pose==='writing';
   const rub=reduceMotion.matches?0:Math.sin(elapsed/(writing?400:420));
-  drawTraveler(thinker,thinkingLook,0,true,0,{writing:writing||thinker.dataset.pose==='placing',placing:thinker.dataset.pose==='placing',rub});
-  if(!reduceMotion.matches)thinkerFrame=requestAnimationFrame(animateThinking);
+  drawTraveler(thinker,thinkingLook,0,true,0,{equipped:thinker.dataset.pose==='equipped',writing:writing||thinker.dataset.pose==='placing',placing:thinker.dataset.pose==='placing',rub});
+  if(!reduceMotion.matches&&thinker.dataset.pose!=='equipped')thinkerFrame=requestAnimationFrame(animateThinking);
 }
 function measure(){
   for(const canvas of [traveler,model,thinker].filter(Boolean)){
