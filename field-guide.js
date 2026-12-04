@@ -32,6 +32,7 @@ const el=id=>document.getElementById(id);
 el('term').value=journal.term;el('term').onchange=e=>{journal.term=Number(e.target.value);};
 function guideRoute(key){
  if(key==='festival'){journal.current='festival';}
+ if(key==='graduation'||key==='graduation-example')return graduationPage(key==='graduation-example');
  const field=el('field'),parts=key.split('-'),land=parts[0];let html='';
  if(encounters[land]&&(parts.length===1||/^[abc]$/.test(parts[1]))){journal.current=land;const [story,actions]=encounters[land],context=lands[land];
  if(parts.length===1)html='<div class="encounter"><div>'+title(context[1],story)+'<div class="island-art '+context[2]+'"></div></div><div class="actions"><h2>What do you do first?</h2>'+actions.map(([m,action],i)=>'<a href="#'+land+'-'+'abc'[i]+'">'+mark(m)+'<b>'+'ABC'[i]+'</b>'+action+'</a>').join('')+'</div></div>';
@@ -55,7 +56,8 @@ function guideRoute(key){
  else html=title('Field report')+link('Continue field notes','notes',true);
  }else return false;
  field.innerHTML=link('Voyage map','map')+html;
- const r=current();if(el('placed'))el('placed').onclick=()=>{r.placed=true;location.hash=r.land==='harbor'?'claim':'archive'};
+ if(key==='archive'&&yearProfiles().every(Boolean))field.insertAdjacentHTML('beforeend',link('Graduation portfolio · 毕业探索报告','graduation',true));
+ const r=current();if(el('placed'))el('placed').onclick=()=>{r.placed=true;location.hash=r.land==='harbor'?'claim':r.land==='academy'?'graduation':'archive'};
  if(el('selected-method'))el('selected-method').onchange=e=>{r.method=Number(e.target.value);};
  if(el('field-form')){const form=el('field-form');form.oninput=()=>{r.draft=Object.fromEntries(new FormData(form));};form.onsubmit=e=>{e.preventDefault();r.draft=Object.fromEntries(new FormData(form));location.hash='review'};}
  if(el('submit-report'))el('submit-report').onclick=()=>{r.submitted={...r.draft,method:r.method??0};location.hash='filed'};

@@ -74,8 +74,16 @@ function drawTraveler(canvas,look,phase,rest,lift=0,thinking=null){
     ctx.save();ctx.filter='brightness(0.2)';ctx.drawImage(assets.bodies,...crop,135-w/2,bottom-h,w,h);
     ctx.filter='brightness(0) invert(1)';ctx.drawImage(assets.bodies,...crop,138-w/2,bottom-h+3,w-6,h-6);ctx.restore();
   }else ctx.drawImage(assets.bodies,...bodyWindows[look.pattern][look.shape],135-w/2,bottom-h,w,h);
-  const face=thinking?.equipped?'( •̀ᴗ•́ )':thinking ? (thinking.writing?'(•̀_•́)':'(・_・?)') : faces[look.face],x=143,y=bottom-h*(look.shape===2?.33:.52);
-  if(thinking?.equipped){
+  const face=thinking?.graduate?'(＾▽＾)':thinking?.equipped?'( •̀ᴗ•́ )':thinking ? (thinking.writing?'(•̀_•́)':'(・_・?)') : faces[look.face],x=143,y=bottom-h*(look.shape===2?.33:.52);
+  if(thinking?.graduate){
+    const top=bottom-h+4;
+    ctx.fillStyle='#354247';ctx.fillRect(115,top-9,40,13);
+    ctx.beginPath();ctx.moveTo(94,top-12);ctx.lineTo(132,top-25);ctx.lineTo(176,top-14);ctx.lineTo(137,top-1);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='#b83c30';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(170,top-13);ctx.lineTo(170,top+4);ctx.stroke();
+    ctx.save();ctx.translate(169,180);ctx.rotate(-.12);ctx.fillStyle='#fffaf0';ctx.strokeStyle='#b83c30';ctx.lineWidth=2;ctx.fillRect(-35,-23,76,49);ctx.strokeRect(-35,-23,76,49);
+    ctx.fillStyle='#b83c30';ctx.textAlign='center';ctx.font='bold 10px Arial';ctx.fillText('TRAVELLO',3,-6);ctx.font='10px sans-serif';ctx.fillText('录取通知书',3,9);ctx.restore();
+    ink(ctx,{x:110,y:154},{x:119,y:185},4);ink(ctx,{x:119,y:185},{x:143,y:181},4);
+  }else if(thinking?.equipped){
     const elbow={x:179,y:175},hand={x:201,y:149};
     ink(ctx,{x:160,y:155},elbow,4);ink(ctx,elbow,hand,4);
     ctx.save();ctx.lineWidth=6;ctx.strokeStyle='#38403e';ctx.lineCap='round';
@@ -116,10 +124,11 @@ function setScenarioTraveler(page,key){
   const writing=Boolean(document.querySelector('#'+page+' .outcome-page'));
   const placing=key==='results'&&document.querySelector('#'+page+' .placing-stage');
   const equipped=key==='claim'&&document.querySelector('#field .claim-stage');
-  if(!equipped&&!placing&&!writing&&(!Object.hasOwn(lands,key)||!canEnter(key)||!document.querySelector('#'+page+' .actions')))return;
-  const art=equipped||placing||document.querySelector('#'+page+' .island-art');
+  const graduate=key.startsWith('graduation')&&document.querySelector('#field .graduation-art');
+  if(!graduate&&!equipped&&!placing&&!writing&&(!Object.hasOwn(lands,key)||!canEnter(key)||!document.querySelector('#'+page+' .actions')))return;
+  const art=graduate||equipped||placing||document.querySelector('#'+page+' .island-art');
   thinker=art.querySelector('canvas')??document.createElement('canvas');
-  thinker.dataset.pose=equipped?'equipped':placing?'placing':writing?'writing':'thinking';
+  thinker.dataset.pose=graduate?'graduate':equipped?'equipped':placing?'placing':writing?'writing':'thinking';
   thinker.className='thinking-traveler';thinker.setAttribute('aria-hidden','true');
   if(!thinker.parentNode)art.append(thinker);
   thinkingLook={...(savedLook ?? choice)};
@@ -131,8 +140,8 @@ function animateThinking(){
   const elapsed=performance.now()-thinkingStart;
   const writing=thinker.dataset.pose==='writing';
   const rub=reduceMotion.matches?0:Math.sin(elapsed/(writing?400:420));
-  drawTraveler(thinker,thinkingLook,0,true,0,{equipped:thinker.dataset.pose==='equipped',writing:writing||thinker.dataset.pose==='placing',placing:thinker.dataset.pose==='placing',rub});
-  if(!reduceMotion.matches&&thinker.dataset.pose!=='equipped')thinkerFrame=requestAnimationFrame(animateThinking);
+  drawTraveler(thinker,thinkingLook,0,true,0,{graduate:thinker.dataset.pose==='graduate',equipped:thinker.dataset.pose==='equipped',writing:writing||thinker.dataset.pose==='placing',placing:thinker.dataset.pose==='placing',rub});
+  if(!reduceMotion.matches&&!['graduate','equipped'].includes(thinker.dataset.pose))thinkerFrame=requestAnimationFrame(animateThinking);
 }
 function measure(){
   for(const canvas of [traveler,model,thinker].filter(Boolean)){
@@ -219,13 +228,13 @@ function route(){
   if(fieldPage)document.title=$('#field h1').textContent+' · Travello';
   if(editing&&!hasChoice){choice={...pose.look};hasChoice=true;}
 
-  document.querySelectorAll('nav a').forEach(a=>{if(a.hash===(['archive','compare','filed'].includes(key)||key.startsWith('entry-')?'#archive':editing?'#wardrobe':'#home'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  document.querySelectorAll('nav a').forEach(a=>{if(a.hash===(['archive','compare','filed','graduation','graduation-example'].includes(key)||key.startsWith('entry-')?'#archive':editing?'#wardrobe':'#home'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   syncWardrobeActions();setScenarioTraveler(page,key);updateOptions();measure();sync();
 }
 window.addEventListener('hashchange',()=>{route();const title=document.querySelector('main > section:not([hidden]) h1');title.tabIndex=-1;title.focus({preventScroll:true});window.scrollTo(0,0)});
 motion.onclick=()=>{paused=!paused;sync()};document.addEventListener('visibilitychange',sync);
 reduceMotion.addEventListener('change',e=>{paused=e.matches;sync()});
-window.addEventListener('resize',()=>{measure();render()});
+window.addEventListener('resize',()=>{measure();render();animateThinking()});
 let savedLook=null;
 function syncWardrobeActions(){
   const saved=savedLook&&Object.keys(options).every(k=>choice[k]===savedLook[k]);
@@ -235,7 +244,8 @@ function syncWardrobeActions(){
 $('#explore').onclick=()=>{if(!$('#explore').disabled)location.hash='map';};
 $('#save').onclick=()=>{savedLook={...choice};$('#status').textContent='Saved for this visit.';syncWardrobeActions();};
 // Each new document starts a fresh demo, including a restored browser-history entry.
-if(location.hash) history.replaceState(null,'',location.pathname+location.search);
+if(new URLSearchParams(location.search).get('preview')==='graduation') history.replaceState(null,'',location.pathname+location.search+'#graduation-example');
+else if(location.hash) history.replaceState(null,'',location.pathname+location.search);
 window.addEventListener('pageshow',event=>{if(event.persisted) location.reload()});
 route();
 Promise.all(Object.entries({bodies:'assets/traveler-paper-bodies.png',stroke:'assets/limb-stroke-v4.png'}).map(async([key,url])=>{
