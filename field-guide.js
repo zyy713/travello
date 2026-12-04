@@ -9,7 +9,13 @@ const encounters={
  [4,'Run a short trial with one glider.','A change in the wind','A short test reveals a crosswind. The workshops shift their launch windows around it.'],
  [1,'Lay out two possible flight schedules.','Two timetables','Pilots compare the two schedules and find a shared landing window.'],
  [5,'Agree on a landing checklist.','Clear to land','Both workshops now wait for the same signal before moving a glider.']]]};
-const axes=['Research','Design','Implementation','Communication','Openness','Standards'];
+const voyageAxes={
+ festival:[['Research','研究'],['Design','设计'],['Implementation','实施'],['Communication','沟通'],['Openness','开放性'],['Standards','规范']],
+ harbor:[['Job observation','岗位观察'],['Workflow planning','流程规划'],['Task execution','任务执行'],['Team handover','团队交接'],['Process improvement','流程改进'],['Quality checks','质量检查']],
+ academy:[['Research framing','课题界定'],['Systems modelling','系统建模'],['Lab practice','实验操作'],['Scientific communication','学术表达'],['Hypothesis testing','假设检验'],['Lab protocols','实验规范']]
+};
+const stageTitles=['Self-discovery','Work practice','Academic inquiry'];
+const stageTitlesZh=['自我探索','职业实践','专业探究'];
 const methods=['Observation','Planning','Prototyping','Communication','Experimentation','Standards'];
 const blank=()=>({term:1,current:'festival',records:{}});
 const journal=blank();
@@ -21,13 +27,15 @@ const mark=k=>'<span aria-hidden="true" class="print" style="background-position
 const link=(s,k,primary=false)=>'<a class="'+(primary?'primary':'map-link')+'" href="#'+k+'">'+s+'</a>';
 const title=(s,p='')=>'<h1>'+s+'</h1>'+(p?'<p class="deck">'+p+'</p>':'');
 function recordAction(land,letter){journal.current=land;const index='abc'.indexOf(letter);if(index<0)return;
- const id=recordKey(),r=journal.records[id]??{};const method=land==='festival'?[0,3,2][index]:encounters[land][1][index][0];
- const scores=[2,2,2,2,2,2];scores[method]=5;scores[(method+2)%6]=4;
+ const id=recordKey(),r=journal.records[id]??{};
+ const evidence={festival:[[0,2],[3,5],[2,4]],harbor:[[0,2],[3,0],[1,4]],academy:[[4,2],[1,5],[5,3]]};
+ const [primary,secondary]=evidence[land][index];
+ const scores=[2,2,2,2,2,2];scores[primary]=5;scores[secondary]=4;
  journal.records[id]={...r,land,term:journal.term,letter,scores};}
-function radar(scores,spokes=false){const pt=(i,r)=>[150+r*Math.sin(i*Math.PI/3),150-r*Math.cos(i*Math.PI/3)].join(',');
+function radar(record,spokes=false){const scores=record.scores;const pt=(i,r)=>[150+r*Math.sin(i*Math.PI/3),150-r*Math.cos(i*Math.PI/3)].join(',');
  const poly=v=>v.map((r,i)=>pt(i,r)).join(' ');
- return '<svg class="radar" role="img" aria-label="Six-axis token positions, clockwise from Research" viewBox="0 0 300 300">'+Array.from({length:6},(_,i)=>'<polygon points="'+poly(Array(6).fill((i+1)*20))+'" fill="none" stroke="#b6cbd2"/>').join('')+scores.map((n,i)=>'<path d="M150 150 L'+pt(i,120)+'" stroke="#94b3bf"/>').join('')+(spokes?scores.map((n,i)=>'<path d="M150 150 L'+pt(i,n*20)+'" stroke="#b83c30" stroke-width="3"/>').join(''):'<polygon points="'+poly(scores.map(n=>n*20))+'" fill="#85b9cb" fill-opacity=".3" stroke="#b83c30" stroke-width="2"/>')+scores.map((n,i)=>{const [cx,cy]=pt(i,n*20).split(',');return '<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="#b83c30"/>'}).join('')+'</svg>';}
-const scoresList=r=>'<ol class="scorelist">'+axes.map((a,i)=>'<li><span>'+a+'</span><strong>'+r.scores[i]+'</strong></li>').join('')+'</ol>';
+ return '<svg class="radar" role="img" aria-label="Six-axis token positions, clockwise from ' +voyageAxes[record.land][0][0]+'" viewBox="0 0 300 300">'+Array.from({length:6},(_,i)=>'<polygon points="'+poly(Array(6).fill((i+1)*20))+'" fill="none" stroke="#b6cbd2"/>').join('')+scores.map((n,i)=>'<path d="M150 150 L'+pt(i,120)+'" stroke="#94b3bf"/>').join('')+(spokes?scores.map((n,i)=>'<path d="M150 150 L'+pt(i,n*20)+'" stroke="#b83c30" stroke-width="3"/>').join(''):'<polygon points="'+poly(scores.map(n=>n*20))+'" fill="#85b9cb" fill-opacity=".3" stroke="#b83c30" stroke-width="2"/>')+scores.map((n,i)=>{const [cx,cy]=pt(i,n*20).split(',');return '<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="#b83c30"/>'}).join('')+'</svg>';}
+const scoresList=r=>'<ol class="scorelist">'+voyageAxes[r.land].map(([en,zh],i)=>'<li><span data-bilingual>'+en+' · '+zh+'</span><strong>'+r.scores[i]+'</strong></li>').join('')+'</ol>';
 const el=id=>document.getElementById(id);
 el('term').value=journal.term;el('term').onchange=e=>{journal.term=Number(e.target.value);};
 function guideRoute(key){
@@ -40,12 +48,12 @@ function guideRoute(key){
  el('confirm-choice').onclick=()=>{recordAction(land,parts[1]);location.hash='results'};return true;}}
 
  else if(key==='archive'){const rows=Object.entries(journal.records);html=title('Travel archive','Your choices and field notes, from this visit.')+(rows.length?rows.map(([id,r])=>'<article class="ledger"><strong>'+lands[r.land][0]+' · '+termName(r.term)+'</strong><span>'+(r.submitted?'Field report filed':r.placed?'Board recorded':'Round recorded')+'</span>'+link('Open record','entry-'+id)+'</article>').join(''):'<p>Your first entry appears after a voyage choice.</p>')+link('Voyage map','map',true);}
- else if(key.startsWith('entry-')&&journal.records[key.slice(6)]){const r=journal.records[key.slice(6)];journal.current=r.land;journal.term=r.term;el('term').value=r.term;html=title(lands[r.land][0]+' · '+termName(r.term))+'<div class="encounter">'+radar(r.scores)+'<div>'+scoresList(r)+(r.submitted?'<h2>Field report</h2><p>'+esc(r.submitted.finding)+'</p><p>'+esc(r.submitted.next)+'</p>':'')+link('Compare semesters','compare',true)+'</div></div>';}
+ else if(key.startsWith('entry-')&&journal.records[key.slice(6)]){const r=journal.records[key.slice(6)];journal.current=r.land;journal.term=r.term;el('term').value=r.term;html=title(lands[r.land][0]+' · '+termName(r.term))+'<div class="encounter">'+radar(r)+'<div>'+scoresList(r)+(r.submitted?'<h2>Field report</h2><p>'+esc(r.submitted.finding)+'</p><p>'+esc(r.submitted.next)+'</p>':'')+link('Compare semesters','compare',true)+'</div></div>';}
  else if(['results','board','claim','task','notes','review','filed','compare','toolkit'].includes(key)){const r=current();if(!r || (['claim','toolkit','task','notes','review','filed'].includes(key)&&!(r.land==='harbor'&&r.placed))){html=title('Your voyage comes first','Complete a voyage and place the six tokens on your board.')+link('Voyage map','map',true);}
- else if(key==='results'){const zh=['研究','设计','实施','沟通','开放性','规范'];
- html=title('This round in six dimensions')+'<a href="#board" class="result-stage" aria-label="Open physical board guide · 查看实体沙盘指引"><img class="result-scenery" alt="" src="assets/'+r.land+'.png"><div class="result-board">'+radar(r.scores,true)+'</div><div class="placing-stage"></div><span class="board-caption">Physical board guide ↗ <small>实体沙盘指引</small></span></a><table class="dimension-strip"><caption>Score by dimension · 六维得分（0–6）</caption><thead><tr>'+axes.map((a,i)=>'<th scope="col">'+a+'<small>'+zh[i]+'</small></th>').join('')+'</tr></thead><tbody><tr>'+r.scores.map(v=>'<td>'+v+'</td>').join('')+'</tr></tbody></table>';}
- else if(key==='board'){html=title('Set your physical board','Start at the top and work clockwise. Count outward from the center and place one token on each axis.')+'<div class="encounter">'+radar(r.scores)+'<div>'+scoresList(r)+'<button class="primary" id="placed">I placed all six tokens</button></div></div>';}
- else if(key==='compare'){const one=journal.records[r.land+'-1'],two=journal.records[r.land+'-2'];html=title('Semester comparison',lands[r.land][0]+' · Autumn and spring')+(one&&two?'<table><thead><tr><th>Dimension</th><th>Autumn</th><th>Spring</th></tr></thead><tbody>'+axes.map((a,i)=>'<tr><td>'+a+'</td><td>'+one.scores[i]+'</td><td>'+two.scores[i]+'</td></tr>').join('')+'</tbody></table>':'<p>Complete the other semester in this country to compare the two rounds.</p>')+'<label class="fieldlabel">What would you approach differently?<textarea id="reflection">'+esc(r.reflection)+'</textarea></label>'+link('Back to archive','archive',true);}
+ else if(key==='results'){
+ html=title('This round in six dimensions')+'<a href="#board" class="result-stage" aria-label="Open physical board guide · 查看实体沙盘指引"><img class="result-scenery" alt="" src="assets/'+r.land+'.png"><div class="result-board">'+radar(r,true)+'</div><div class="placing-stage"></div><span class="board-caption">Physical board guide ↗ <small>实体沙盘指引</small></span></a><table class="dimension-strip"><caption>Score by dimension · 六维得分（0–6）</caption><thead><tr>'+voyageAxes[r.land].map(([en,zh])=>'<th scope="col" data-bilingual>'+en+'<small>'+zh+'</small></th>').join('')+'</tr></thead><tbody><tr>'+r.scores.map(v=>'<td>'+v+'</td>').join('')+'</tr></tbody></table>';}
+ else if(key==='board'){html=title('Set your physical board','Start at the top and work clockwise. Count outward from the center and place one token on each axis.')+'<div class="encounter">'+radar(r)+'<div>'+scoresList(r)+'<button class="primary" id="placed">I placed all six tokens</button></div></div>';}
+ else if(key==='compare'){const one=journal.records[r.land+'-1'],two=journal.records[r.land+'-2'];html=title('Semester comparison',lands[r.land][0]+' · Autumn and spring')+(one&&two?'<table><thead><tr><th>Dimension</th><th>Autumn</th><th>Spring</th></tr></thead><tbody>'+voyageAxes[r.land].map(([en,zh],i)=>'<tr><td data-bilingual>'+en+' · '+zh+'</td><td>'+one.scores[i]+'</td><td>'+two.scores[i]+'</td></tr>').join('')+'</tbody></table>':'<p>Complete the other semester in this country to compare the two rounds.</p>')+'<label class="fieldlabel">What would you approach differently?<textarea id="reflection">'+esc(r.reflection)+'</textarea></label>'+link('Back to archive','archive',true);}
  else if(key==='claim'||key==='toolkit'){if(key==='toolkit')return false;html='<div class="claim-layout"><div>'+title('Your field toolkit','You unlocked six tools in the harbor. Take one to the school cafeteria and find out where the lunch queue slows down.')+
  '<ul class="claim-methods">'+methods.map((m,i)=>'<li>'+mark(i)+'<span>'+m+'</span></li>').join('')+'</ul>'+link('Explore the methods','toolkit',true)+
  '</div><div class="claim-stage" role="img" aria-label="Your traveler raises an observation lens by the lunch queue"><img src="assets/lunch.png" alt=""></div></div>';}

@@ -1,4 +1,4 @@
-@font-face{font-family:"Travello Han";src:url(assets/travello-han.woff2) format("woff2");font-display:swap;unicode-range:U+25BD,U+3000-303F,U+3400-9FFF,U+FF00-FFEF}
+@font-face{font-family:"Travello Han";src:url(assets/travello-han.woff2?v=3) format("woff2");font-display:swap;unicode-range:U+25BD,U+3000-303F,U+3400-9FFF,U+FF00-FFEF}
 @font-face{font-family:Instrument Serif;src:url(assets/InstrumentSerif-Regular.ttf) format("truetype");font-display:swap}
 @font-face{font-family:Instrument Serif;src:url(assets/InstrumentSerif-Italic.ttf) format("truetype");font-style:italic;font-display:swap}
 @font-face{font-family:Inter;src:url(assets/Inter.ttf) format("truetype");font-weight:100 900;font-display:swap}
@@ -365,3 +365,19 @@ main:has(#wardrobe:not([hidden])),#wardrobe:not([hidden]){display:flex;flex-dire
 .grad-schools .grad-note{margin:3px 0}.mock-total{display:block;padding-bottom:8px}
 .mock-total small{margin:0 10px;color:var(--muted)}.grade-dialog .mock-total input{width:6em}
 @media(min-width:761px) and (max-height:720px){.grad-guidance article h3{font-size:22px}.grad-guidance h2{font-size:25px}.grad-guidance article{padding:5px 0}.grad-schools{padding:4px 0 7px}}
+
+.grad td small,.grad th small{display:block;font-size:12px;white-space:nowrap;font-weight:400;color:var(--muted)}
+.grad th[scope=row]{text-align:left}.grad td{font-variant-numeric:tabular-nums}
+.grad-more{border:0;background:transparent;color:var(--blue);padding:4px 0;min-height:32px;text-decoration:underline;text-underline-offset:4px}
+.grad-directory h2{padding-right:42px}.grad-directory h2 small{font:16px "Travello Han",Inter,sans-serif;color:var(--muted)}
+.grad-directory article{border-top:1px solid var(--rule);display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:12px}
+.grad-directory article h3,.band-entry h3{font:26px var(--display)}
+.field-evidence{font-size:13px;color:var(--muted);margin:6px 0 0 60px}
+.band-entry{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;border-top:1px solid var(--rule);padding:12px 0}
+.band-entry h3 small{color:var(--red);font:13px "Travello Han",Inter,sans-serif}
+@media(min-width:761px) and (max-height:720px){.graduation-art{height:26vh}.grad-spread td,.grad-spread th{padding-block:2px}.grad-guidance article{padding:3px 0}.grad-guidance .grad-more{min-height:28px}}
+@media(min-width:761px) and (max-height:720px){
+ #field:has(.grad){padding-bottom:3px}
+ .grad .sample-label{margin:0}.grad .grad-guidance h2{margin-block:2px}
+ .grad-schools .grad-note{margin:0}.grad-guidance .primary{min-height:44px;padding-block:7px}
+}
