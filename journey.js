@@ -244,8 +244,7 @@ function syncWardrobeActions(){
 $('#explore').onclick=()=>{if(!$('#explore').disabled)location.hash='map';};
 $('#save').onclick=()=>{savedLook={...choice};$('#status').textContent='Saved for this visit.';syncWardrobeActions();};
 // Each new document starts a fresh demo, including a restored browser-history entry.
-if(new URLSearchParams(location.search).get('preview')==='graduation') history.replaceState(null,'',location.pathname+location.search+'#graduation-example');
-else if(location.hash) history.replaceState(null,'',location.pathname+location.search);
+if(location.hash!=='#home') history.replaceState(null,'','#graduation-example');
 window.addEventListener('pageshow',event=>{if(event.persisted) location.reload()});
 route();
 Promise.all(Object.entries({bodies:'assets/traveler-paper-bodies.png',stroke:'assets/limb-stroke-v4.png'}).map(async([key,url])=>{

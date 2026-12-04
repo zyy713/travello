@@ -36,7 +36,7 @@ function graduationPage(preview=false){
  const withGrades=matches.filter(m=>m.academic!==null);
  const top=(withGrades.length?withGrades:matches).sort((a,b)=>b.rank-a.rank).slice(0,2);
  const rows=years.map((y,i)=>'<tr><th>Y'+(i+1)+'</th>'+y.map(v=>'<td>'+Number(v.toFixed(1))+'</td>').join('')+'</tr>').join('');
- field.innerHTML='<section class="grad">'+link('Travel archive','archive')+heading+
+ field.innerHTML='<section class="grad">'+(preview?link('Start exploring','home'):link('Travel archive','archive'))+heading+
  (preview?'<p class="sample-label">Sample portfolio · 示例数据</p>':'')+
  '<div class="grad-spread"><div><div class="graduation-art"><img src="assets/academy.png" alt=""></div><table><caption>Three voyages · 三年六维记录（0–6）</caption><thead><tr><th>Year</th>'+axisNames.map(n=>'<th>'+n+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'+
  '<div><h2>Majors to explore <small>专业与院校</small></h2>'+top.map(m=>'<article>'+mark(m.dims[0])+'<div><h3>'+m.en+'</h3><small>'+m.zh+'</small><p>'+m.dims.map(i=>axisNames[i]+' '+profile[i].toFixed(1)).join(' · ')+' / 6<br>'+m.subjects.map(i=>gradeSubjects[i]).join('、')+' · '+(m.academic===null?'待录入成绩':m.academic.toFixed(1)+'% 平均得分率')+'</p><a target="_blank" rel="noopener" href="'+programSources[m.school]+'">'+m.school+' · 查看专业 ↗</a></div></article>').join('')+
