@@ -81,7 +81,7 @@ function drawTraveler(canvas,look,phase,rest,lift=0,thinking=null){
     ctx.beginPath();ctx.moveTo(94,top-12);ctx.lineTo(132,top-25);ctx.lineTo(176,top-14);ctx.lineTo(137,top-1);ctx.closePath();ctx.fill();
     ctx.strokeStyle='#b83c30';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(170,top-13);ctx.lineTo(170,top+4);ctx.stroke();
     ctx.save();ctx.translate(169,180);ctx.rotate(-.12);ctx.fillStyle='#fffaf0';ctx.strokeStyle='#b83c30';ctx.lineWidth=2;ctx.fillRect(-35,-23,76,49);ctx.strokeRect(-35,-23,76,49);
-    ctx.fillStyle='#b83c30';ctx.textAlign='center';ctx.font='bold 10px Arial';ctx.fillText('TRAVELLO',3,-6);ctx.font='10px sans-serif';ctx.fillText('录取通知书',3,9);ctx.restore();
+    ctx.fillStyle='#b83c30';ctx.textAlign='center';ctx.font='bold 10px Arial';ctx.fillText('TRAVELLO',3,-6);ctx.font='10px "Travello Han", sans-serif';ctx.fillText('录取通知书',3,9);ctx.restore();
     ink(ctx,{x:110,y:154},{x:119,y:185},4);ink(ctx,{x:119,y:185},{x:143,y:181},4);
   }else if(thinking?.equipped){
     const elbow={x:179,y:175},hand={x:201,y:149};
@@ -114,7 +114,7 @@ function drawTraveler(canvas,look,phase,rest,lift=0,thinking=null){
     ink(ctx,shoulder,elbow,4);ink(ctx,elbow,hand,4);
     ctx.beginPath();ctx.arc(hand.x,hand.y,2.6,0,2*Math.PI);ctx.fillStyle='#25343a';ctx.fill();
   }else arm(ctx,phase,bottom,rest,false,lift);
-  ctx.font='bold 17px Arial, "PingFang SC", sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font='bold 17px "Travello Han", Arial, "PingFang SC", sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
   ctx.lineJoin='round';ctx.lineWidth=3.8;ctx.strokeStyle='#fff';ctx.strokeText(face,x,y);
   ctx.fillStyle='#162c38';ctx.fillText(face,x,y);
 }
@@ -250,3 +250,5 @@ route();
 Promise.all(Object.entries({bodies:'assets/traveler-paper-bodies.png',stroke:'assets/limb-stroke-v4.png'}).map(async([key,url])=>{
   const img=new Image();img.src=url;await img.decode();assets[key]=img;
 })).then(()=>{ready=true;measure();sync()}).catch(()=>{motion.disabled=true;motion.querySelector('span').textContent='Preview unavailable. Reload to retry.'});
+
+document.fonts.load('16px "Travello Han"', '录取通知书▽').then(()=>{animateThinking();render()});

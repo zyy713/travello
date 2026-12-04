@@ -1,10 +1,11 @@
+@font-face{font-family:"Travello Han";src:url(assets/travello-han.woff2) format("woff2");font-display:swap;unicode-range:U+25BD,U+3000-303F,U+3400-9FFF,U+FF00-FFEF}
 @font-face{font-family:Instrument Serif;src:url(assets/InstrumentSerif-Regular.ttf) format("truetype");font-display:swap}
 @font-face{font-family:Instrument Serif;src:url(assets/InstrumentSerif-Italic.ttf) format("truetype");font-style:italic;font-display:swap}
 @font-face{font-family:Inter;src:url(assets/Inter.ttf) format("truetype");font-weight:100 900;font-display:swap}
 :root{
   --ink:#202d30;--muted:#506268;--blue:#2d6077;--sky:#84bbce;--red:#b83c30;
-  --rule:#b6cbd2;--paper:#fff;--display:"Instrument Serif",Georgia,serif;
-  color:var(--ink);background:var(--paper);font:16px/1.5 Inter,Arial,sans-serif;
+  --rule:#b6cbd2;--paper:#fff;--display:"Travello Han","Instrument Serif",Georgia,serif;
+  color:var(--ink);background:var(--paper);font:16px/1.5 "Travello Han",Inter,Arial,sans-serif;
 }
 *{box-sizing:border-box}body,h1,h2,h3,p,figure,ol{margin:0}a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default}
@@ -24,7 +25,7 @@ nav a:hover{color:var(--red)}
 .hero-copy{position:relative;z-index:2;pointer-events:none;padding-top:clamp(30px,4.8vh,60px);width:fit-content}
 h1,h2,h3{font-weight:400}.hero-copy h1{font:clamp(64px,6.35vw,96px)/1.02 var(--display);letter-spacing:-.035em}
 .hero-copy em{font-weight:400;color:var(--red)}.hero-copy p,.editor-intro{font-size:16px;color:var(--muted);line-height:1.55}
-.hero-copy p{margin:12px 0 20px}.primary{justify-content:center;width:fit-content;min-height:46px;padding:11px 21px;border:1px solid var(--red);border-radius:4px;background:var(--red);color:#fff;font:620 15px/22px Inter,Arial,sans-serif;pointer-events:auto;transition:background .16s,border-color .16s}
+.hero-copy p{margin:12px 0 20px}.primary{justify-content:center;width:fit-content;min-height:46px;padding:11px 21px;border:1px solid var(--red);border-radius:4px;background:var(--red);color:#fff;font:620 15px/22px "Travello Han",Inter,Arial,sans-serif;pointer-events:auto;transition:background .16s,border-color .16s}
 .primary:hover{background:#983329;border-color:#983329}.primary:active{background:#812a22}
 .panorama{position:absolute;inset:0;pointer-events:none;background:url(assets/horizon-panorama-v3.png) repeat-x;background-size:var(--tile,1320px) var(--tile-h,440px);background-position:var(--pan,0px) calc(100% + var(--drop,6px));filter:brightness(1.023)}
 .traveler{position:absolute;width:clamp(198px,19vw,280px);aspect-ratio:1;left:54%;bottom:calc(22px - var(--foot-inset,8px));transform:translateX(-50%);z-index:1}
@@ -53,7 +54,7 @@ h1,h2,h3{font-weight:400}.hero-copy h1{font:clamp(64px,6.35vw,96px)/1.02 var(--d
 .voyage{padding:48px 0}.voyage h1{font:64px/1.04 var(--display);letter-spacing:-.025em}.voyage h2{font:38px/1.12 var(--display);margin:8px 0}.deck{max-width:56ch;color:var(--muted);font-size:17px;line-height:1.65;margin:16px 0 28px}.islands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;list-style:none;padding:0;margin-top:34px}.islands p{color:var(--muted);margin:0 0 20px}.island-art{width:100%;aspect-ratio:3;background:url(assets/scenes.png) 0 0/100% 400% no-repeat;border-bottom:2px solid var(--sky);margin-bottom:20px}.port{background-position-y:33.333%}.academy{background-position-y:66.667%}.voyage small{color:var(--blue);font-size:14px}.map-link{color:var(--blue);text-decoration:underline;text-underline-offset:4px;font-size:15px}.encounter{display:grid;grid-template-columns:1.35fr 1fr;gap:7%;align-items:center;margin:32px 0}.actions a{display:flex;align-items:center;gap:16px;padding:18px 4px;border-top:1px solid var(--rule)}.actions a:hover{background:#edf6f9}.actions b{color:var(--red);font:28px var(--display)}.retry{display:inline-block;margin-top:16px}.voyage small+h1{margin-top:12px}@media(max-width:700px){.islands,.encounter{grid-template-columns:1fr}.voyage h1{font-size:48px}.voyage{padding-top:28px}}
 .options:has([data-key=pattern]){grid-template-columns:repeat(4,minmax(0,1fr))}.method-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;align-items:start}.method-list details{border-top:1px solid var(--rule)}.method-list summary{display:flex;align-items:center;gap:18px;padding:16px 6px;cursor:pointer;font-size:18px}.method-list summary::after{content:"+";margin-left:auto;color:var(--blue)}.method-list details[open] summary::after{content:"−"}.method-list details p{margin:0 20px 20px 72px;color:var(--muted)}.print{display:block;width:48px;height:42px;flex:none;background:url(assets/methods.svg) no-repeat}.method-list summary:hover{background:#f2f8fa}#toolkit h1{margin-top:24px}@media(max-width:700px){.method-list{grid-template-columns:1fr}}
 #field>h1{margin-top:28px}.radar{width:min(100%,490px);justify-self:center}.scorelist{list-style:none;padding:0;margin:0 0 24px}.scorelist li,.ledger{display:flex;align-items:baseline;gap:18px;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--rule)}.ledger p{max-width:68ch;white-space:pre-wrap}.ledger+.primary,#toolkit .primary{margin-top:24px}.fieldlabel,.term{display:grid;gap:8px;width:min(100%,640px);margin:18px 0;font-weight:600}.fieldlabel textarea,.fieldlabel select,.term select{font:inherit;font-weight:400;padding:12px;border:1px solid #8299a2;border-radius:3px;background:white}.fieldlabel textarea{min-height:86px;resize:vertical}.term{width:185px}.voyage table{border-collapse:collapse;width:min(100%,760px)}.voyage th,.voyage td{padding:12px 20px;text-align:left;border-bottom:1px solid var(--rule)}#field form small{display:block;margin-top:10px}.actions .print{flex-shrink:0}#field>.primary{margin:20px 0}
-[data-zh]::after{content:attr(data-zh);display:block;font:400 .78rem/1.5 "PingFang SC","Microsoft YaHei",sans-serif;color:#516770;letter-spacing:.04em;margin-top:3px;text-transform:none}
+[data-zh]::after{content:attr(data-zh);display:block;font:400 .78rem/1.5 "Travello Han","PingFang SC","Microsoft YaHei",sans-serif;color:#516770;letter-spacing:.04em;margin-top:3px;text-transform:none}
 h1[data-zh]::after{font-size:1.02rem;letter-spacing:.12em;margin-top:8px}
 .deck[data-zh]::after{font-size:.88rem;margin-top:8px;line-height:1.65}
 .primary[data-zh],.options button[data-zh]{display:inline-grid;justify-items:center;align-content:center;gap:0}.primary[data-zh]::after{color:inherit;opacity:.85}
@@ -337,7 +338,7 @@ main:has(#wardrobe:not([hidden])),#wardrobe:not([hidden]){display:flex;flex-dire
 .claim-methods li{display:flex;align-items:center;gap:10px}.claim-methods .print{flex:none}
 @media(max-width:760px){.claim-layout{grid-template-columns:1fr;gap:12px}.claim-stage{grid-row:1;height:clamp(190px,32dvh,280px)}}
 
-.grad h1 small,.grad h2 small{font:400 15px Inter,sans-serif;margin-left:12px}
+.grad h1 small,.grad h2 small{font:400 15px "Travello Han",Inter,sans-serif;margin-left:12px}
 .grad h1{margin:12px 0}.sample-label{color:var(--muted);font-size:14px}
 .grad-spread{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:6%;align-items:center}
 .graduation-art{height:clamp(180px,33vh,350px);position:relative}
@@ -353,3 +354,14 @@ main:has(#wardrobe:not([hidden])),#wardrobe:not([hidden]){display:flex;flex-dire
  .grad h1{font-size:44px;margin:4px 0}.grad h2{margin:4px 0;font-size:29px}
  .grad article{padding:7px 0}.grad td,.grad th{padding-block:4px}
 }
+
+.grad-guidance article{padding:8px 0;align-items:center}
+.grad-guidance article small,.school-band small{color:var(--muted)}
+.grad-schools{padding:8px 0 10px;border-top:2px solid var(--ink)}
+.grad-schools h2{font-size:26px}
+.school-band{color:var(--muted);font-variant-numeric:tabular-nums}
+.school-band strong{font-size:22px;color:var(--ink)}
+.school-band small{margin-left:12px}.school-names{margin-top:4px}
+.grad-schools .grad-note{margin:3px 0}.mock-total{display:block;padding-bottom:8px}
+.mock-total small{margin:0 10px;color:var(--muted)}.grade-dialog .mock-total input{width:6em}
+@media(min-width:761px) and (max-height:720px){.grad-guidance article h3{font-size:22px}.grad-guidance h2{font-size:25px}.grad-guidance article{padding:5px 0}.grad-schools{padding:4px 0 7px}}
