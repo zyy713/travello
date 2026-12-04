@@ -34,7 +34,7 @@ function openVoyagePanel(kind){
   if(kind==='map'){
     dialog.insertAdjacentHTML('beforeend',progressMap(items,done));
   }else{
-    dialog.insertAdjacentHTML('beforeend','<div class="panel-changing"><div>'+Object.entries(options).map(([k,v])=>'<fieldset><legend>'+labels[k]+'</legend>'+v.map((s,i)=>'<button data-part="'+k+'" data-value="'+i+'" aria-pressed="'+(look[k]===i)+'">'+esc(s)+'</button>').join('')+'</fieldset>').join('')+'</div><canvas width="540" height="540"></canvas></div><button class="primary panel-save">Save outfit <small>保存装扮</small></button>');
+    dialog.insertAdjacentHTML('beforeend','<div class="panel-changing"><div>'+Object.entries(options).map(([k,v])=>'<fieldset><legend>'+labels[k]+'</legend>'+v.map((s,i)=>'<button data-part="'+k+'" data-value="'+i+'" aria-pressed="'+(look[k]===i)+'">'+esc(s)+'</button>').join('')+'</fieldset>').join('')+'</div><div class="fitting-booth"><canvas width="540" height="540" role="img" aria-label="Traveler outfit preview"></canvas></div></div><button class="primary panel-save">Save outfit <small>保存装扮</small></button>');
     dialog.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{look[b.dataset.part]=Number(b.dataset.value);dialog.querySelectorAll('[data-part]').forEach(t=>t.setAttribute('aria-pressed',look[t.dataset.part]===Number(t.dataset.value)));paint()});
     dialog.querySelector('.panel-save').onclick=()=>{savedLook={...look};choice={...look};hasChoice=true;thinkingLook={...look};animateThinking();updateOptions();syncWardrobeActions();dialog.close()};
   }

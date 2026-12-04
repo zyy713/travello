@@ -321,3 +321,10 @@ main:has(#wardrobe:not([hidden])),#wardrobe:not([hidden]){display:flex;flex-dire
   #wardrobe .parts{overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
   #wardrobe .save-row{padding-top:10px;margin-top:8px;border-top:1px solid var(--rule)}
 }
+
+/* Two fabric wings share the printed cloth from the full wardrobe scene. */
+.fitting-booth{position:relative;isolation:isolate;width:100%;aspect-ratio:1;margin:auto;border-top:5px solid #40413e;border-bottom:2px solid #40413e}
+.fitting-booth::before,.fitting-booth::after{content:"";position:absolute;top:0;bottom:6%;width:22%;background:white url(assets/wardrobe-master.png) 99.8% 70% / 676% 154% no-repeat;z-index:-1}
+.fitting-booth::before{left:0;transform:scaleX(-1)}
+.fitting-booth::after{right:0}
+.panel-changing .fitting-booth canvas{position:absolute;bottom:-4%;left:6%;width:88%;height:auto}
