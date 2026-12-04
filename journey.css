@@ -111,7 +111,6 @@ h1[data-zh]::after{font-size:1.02rem;letter-spacing:.12em;margin-top:8px}
 }
 @media(min-width:1000px){
   .encounter:has(.actions){grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:6%;align-items:start}
-  .encounter:has(.actions) .actions{align-self:start}
   .encounter:has(.actions) .deck{margin:18px 0 24px}
   .actions h2{font-size:30px}
   .dressing-stage{height:clamp(340px,44vh,425px)}
