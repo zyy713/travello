@@ -120,7 +120,7 @@ Your field toolkit|你的调研工具包
 You completed the harbor round. Six methods are now available for the same field assignment.|港口之旅已完成。你可以从六种方法中选择一种，开展同一项现实调研。
 Explore the methods|查看调研方法
 Field toolkit|调研工具包
-Year 2 · After your voyage, choose a method to investigate the lunchtime queue.|高二航行结束后，选一种方法调查午餐排队现象。
+Your Year 2 field task is to find where the school lunch queue slows down. Explore the six methods below, then open the assignment to choose one.|高二实地任务：找出学校食堂排队最慢的环节。先了解下面六种方法，再进入任务选择一种开展调查。
 Watch where the two lunch lines merge. Mark the first place people hesitate.|观察两条队伍的交汇处，标记大家最先犹豫的位置。
 Sketch two routes through the entrance. Compare where each queue would form.|画出两条进场路线，比较队伍会在哪里形成。
 Make a paper sign and place it where students choose a line.|制作纸质标牌，放在同学们选择队伍的位置。
