@@ -1,4 +1,4 @@
-@font-face{font-family:"Travello Han";src:url(assets/travello-han.woff2?v=3) format("woff2");font-display:swap;unicode-range:U+25BD,U+3000-303F,U+3400-9FFF,U+FF00-FFEF}
+@font-face{font-family:"Travello Han";src:url(assets/travello-han.woff2?v=4) format("woff2");font-display:swap;unicode-range:U+25BD,U+3000-303F,U+3400-9FFF,U+FF00-FFEF}
 @font-face{font-family:Instrument Serif;src:url(assets/InstrumentSerif-Regular.ttf) format("truetype");font-display:swap}
 @font-face{font-family:Instrument Serif;src:url(assets/InstrumentSerif-Italic.ttf) format("truetype");font-style:italic;font-display:swap}
 @font-face{font-family:Inter;src:url(assets/Inter.ttf) format("truetype");font-weight:100 900;font-display:swap}
@@ -46,7 +46,7 @@ h1,h2,h3{font-weight:400}.hero-copy h1{font:clamp(64px,6.35vw,96px)/1.02 var(--d
 .save-row{gap:16px;flex-wrap:wrap;margin-top:26px}.save-row .primary{min-width:139px}#status{font-size:14px;color:var(--blue)}
 .preview{border-top:3px solid var(--sky);margin-top:4px}.dressing-stage{height:clamp(365px,52vh,520px);isolation:isolate;position:relative;overflow:hidden;background:white}
 .room-art{position:absolute;inset:auto 0 0;aspect-ratio:2022/778;background:url(assets/wardrobe-master.png) center bottom/100% 100% no-repeat}
-.dressing-stage .traveler{left:55%;bottom:calc(var(--room-floor,30px) - var(--foot-inset,8px))}
+.dressing-stage .traveler{left:50%;bottom:calc(var(--room-floor,30px) - var(--foot-inset,8px))}
 .preview figcaption{justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--rule);color:var(--muted);font-size:14px}.preview figcaption span:first-child{font-weight:650;color:var(--ink)}
 @media(max-width:900px){.workbench{grid-template-columns: minmax(265px, .85fr) minmax(0,1.3fr);gap:24px}.wide{display:none}.hero-copy p{max-width:350px}.route-list li{padding:0 16px}.dressing-stage .traveler{width:190px}}
 @media(max-width:700px){.shell{width:calc(100% - 36px)}.mast{height:66px;gap:12px}.brand{font-size:27px;gap:7px}.mark{gap:1px}.mark i{width:9px;height:9px}.edition{display:none}nav{gap:16px}nav a{font-size:14px}.stage{height:472px}.hero-copy{padding-top:26px}.hero-copy h1{font-size:clamp(48px,9vw,64px)}.hero-copy p{max-width:310px}.stage .traveler{left:55%}#motion{top:auto;bottom:43px;right:2px;background:#fffffff5}.route-list{padding-top:16px}.route-list ol{grid-template-columns:1fr;gap:14px;margin-top:12px}.route-list li,.route-list li:first-child{border:0;border-top:1px solid var(--rule);padding:12px 0 0}.route-list h3{font-size:32px}.workbench{display:flex;flex-direction:column;gap:24px;padding-top:24px}.editor,.preview{width:100%}.editor-intro{margin-bottom:20px}.dressing-stage{height:245px}.editor h1{font-size:48px}}
@@ -126,7 +126,7 @@ html:has(#wardrobe:not([hidden])),body:has(#wardrobe:not([hidden])){overflow:hid
 main:has(#wardrobe:not([hidden])),#wardrobe:not([hidden]){display:flex;flex-direction:column;flex:1;min-height:0}
 #wardrobe .workbench{flex:1;min-height:0;grid-template-rows:minmax(0,1fr);padding-block:clamp(12px,3vh,30px) 14px;align-items:stretch}
 #wardrobe .editor{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:2px 10px 12px 2px}
-#wardrobe .preview{align-self:start;margin:0}
+#wardrobe .preview{align-self:center;margin:0}
 #wardrobe .dressing-stage{height:min(44vh,425px)}
 @media(max-width:700px) and (orientation:portrait){
   #wardrobe .workbench{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px}
@@ -380,4 +380,16 @@ main:has(#wardrobe:not([hidden])),#wardrobe:not([hidden]){display:flex;flex-dire
  #field:has(.grad){padding-bottom:3px}
  .grad .sample-label{margin:0}.grad .grad-guidance h2{margin-block:2px}
  .grad-schools .grad-note{margin:0}.grad-guidance .primary{min-height:44px;padding-block:7px}
+}
+
+.school-filter{display:flex;flex-wrap:wrap;gap:10px 20px;margin:16px 0}
+.school-filter input,.school-filter select{font:inherit;padding:5px 8px;max-width:100%}
+.grad-schools .grad-note a{min-height:0;padding:0}
+@media(min-width:761px) and (max-height:720px){.grad-guidance .school-names{font-size:13px;line-height:1.32}.grad h1{margin-bottom:0}.grad-guidance article p{font-size:12px}}
+@media(min-width:761px) and (max-height:800px){
+ #field:has(.grad){padding-bottom:2px}
+ .grad-guidance h2{margin-block:2px}
+ .grad-guidance .school-names{font-size:13px;line-height:1.25}
+ .grad-schools .grad-note{margin-block:0}
+ .grad-guidance article{padding-block:3px}
 }
