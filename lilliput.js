@@ -33,6 +33,11 @@ function refreshLocks(){
     else{a.setAttribute('href','#'+land+'-index');a.removeAttribute('aria-disabled');a.textContent='Enter '+lands[land][0];}
   });
 }
+function scoreLilliput(answers){
+  const scores=Array(6).fill(0);
+  lilliputBank.forEach((q,i)=>{scores[q.axis]+=q.options[answers[i]].points});
+  return scores;
+}
 function renderLilliput(key){
   if(!['festival','lilliput-feedback'].includes(key))return false;
   journal.current='festival';
@@ -53,7 +58,7 @@ function renderLilliput(key){
   if(feedback)bindActionPreview();
   if(feedback)el('confirm-choice').onclick=()=>{
     run.answers[i]=run.pending;run.pending=null;
-    if(i===17){const scores=Array(6).fill(0);lilliputBank.forEach((item,k)=>{scores[item.axis]+=item.options[run.answers[k]].points;});
+    if(i===17){const scores=scoreLilliput(run.answers);
       journal.records[recordKey()]={...current(),land:'festival',term:journal.term,scores,answers:[...run.answers]};location.hash='results';}
     else{run.index=i+1;location.hash='festival';}
   };

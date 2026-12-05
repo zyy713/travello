@@ -244,7 +244,30 @@ function syncWardrobeActions(){
 $('#explore').onclick=()=>{if(!$('#explore').disabled)location.hash='map';};
 $('#save').onclick=()=>{savedLook={...choice};$('#status').textContent='Saved for this visit.';syncWardrobeActions();};
 // Each new document starts a fresh demo, including a restored browser-history entry.
-if(location.hash!=='#home') history.replaceState(null,'','#graduation-example');
+function initialVisit(){
+  const url=new URL(location.href);
+  const previewId='lilliput-results-dec05';
+  let showResults=false;
+  if(url.searchParams.get('preview')===previewId){
+    try{
+      const key='travello.preview.'+previewId;
+      showResults=!localStorage.getItem(key);
+      localStorage.setItem(key,'seen');
+    }catch{
+      // Removing the preview parameter still makes refresh start a fresh voyage.
+      showResults=true;
+    }
+    url.searchParams.delete('preview');
+  }
+  if(showResults){
+    const answers=[0,1,2,2,0,1,0,1,2,0,2,2,1,2,2,0,1,0];
+    journal.lilliput={[journal.term]:{answers:[...answers],index:17,pending:null}};
+    journal.records[recordKey()]={land:'festival',term:journal.term,answers,scores:scoreLilliput(answers),preview:true};
+  }
+  url.hash=showResults?'results':'home';
+  history.replaceState(null,'',url);
+}
+initialVisit();
 window.addEventListener('pageshow',event=>{if(event.persisted) location.reload()});
 route();
 Promise.all(Object.entries({bodies:'assets/traveler-paper-bodies.png',stroke:'assets/limb-stroke-v4.png'}).map(async([key,url])=>{
