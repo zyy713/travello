@@ -43,7 +43,7 @@ const lilliputBank = [
         "points": 0
       }
     ],
-    "axis": 0,
+    "axis": 2,
     "img": "q01.png"
   },
   {
@@ -90,7 +90,7 @@ const lilliputBank = [
         "points": 0
       }
     ],
-    "axis": 1,
+    "axis": 4,
     "img": "q02.png"
   },
   {
@@ -137,7 +137,7 @@ const lilliputBank = [
         "points": 2
       }
     ],
-    "axis": 2,
+    "axis": 0,
     "img": "q03.png"
   },
   {
@@ -184,7 +184,7 @@ const lilliputBank = [
         "points": 1
       }
     ],
-    "axis": 3,
+    "axis": 1,
     "img": "q04.png"
   },
   {
@@ -206,7 +206,7 @@ const lilliputBank = [
           "The two tunes answer one another across the square.",
           "两首曲子在广场上彼此呼应。"
         ],
-        "points": 1
+        "points": 2
       },
       {
         "label": [
@@ -217,7 +217,7 @@ const lilliputBank = [
           "A shared rhythm emerges in their final bars.",
           "两首曲子的结尾有相同的节奏。"
         ],
-        "points": 2
+        "points": 1
       },
       {
         "label": [
@@ -231,7 +231,7 @@ const lilliputBank = [
         "points": 0
       }
     ],
-    "axis": 4,
+    "axis": 5,
     "img": "q05.png"
   },
   {
@@ -278,7 +278,7 @@ const lilliputBank = [
         "points": 2
       }
     ],
-    "axis": 5,
+    "axis": 2,
     "img": "q06.png"
   },
   {
@@ -325,7 +325,7 @@ const lilliputBank = [
         "points": 0
       }
     ],
-    "axis": 0,
+    "axis": 3,
     "img": "q07.png"
   },
   {
@@ -372,7 +372,7 @@ const lilliputBank = [
         "points": 1
       }
     ],
-    "axis": 1,
+    "axis": 4,
     "img": "q08.png"
   },
   {
@@ -419,7 +419,7 @@ const lilliputBank = [
         "points": 2
       }
     ],
-    "axis": 2,
+    "axis": 0,
     "img": "q09.png"
   },
   {
@@ -466,7 +466,7 @@ const lilliputBank = [
         "points": 1
       }
     ],
-    "axis": 3,
+    "axis": 1,
     "img": "q10.png"
   },
   {
@@ -492,28 +492,28 @@ const lilliputBank = [
       },
       {
         "label": [
-          "Watch the maker fly it.",
-          "先看工匠放飞。"
+          "Sketch a bird around the tilted frame.",
+          "顺着倾斜的骨架画一只飞鸟。"
         ],
         "feedback": [
-          "The tilted frame holds steady in the side wind.",
-          "倾斜的骨架在侧风中保持平稳。"
+          "One raised wing turns the uneven outline into a bird banking in the wind.",
+          "一边高起的翅膀，让不对称的风筝看起来像在风里转弯的鸟。"
         ],
         "points": 2
       },
       {
         "label": [
-          "Compare it with a local kite.",
-          "和本地风筝比较。"
+          "Borrow a tail motif from a local kite.",
+          "借用本地风筝的尾纹。"
         ],
         "feedback": [
-          "The two kites respond differently to the same gust.",
-          "同一阵风中，两只风筝的反应不同。"
+          "The borrowed motif gives the visiting kite a familiar detail.",
+          "远道而来的风筝多了一处当地人熟悉的纹样。"
         ],
         "points": 1
       }
     ],
-    "axis": 4,
+    "axis": 5,
     "img": "q11.png"
   },
   {
@@ -560,7 +560,7 @@ const lilliputBank = [
         "points": 2
       }
     ],
-    "axis": 5,
+    "axis": 2,
     "img": "q12.png"
   },
   {
@@ -607,7 +607,7 @@ const lilliputBank = [
         "points": 0
       }
     ],
-    "axis": 0,
+    "axis": 3,
     "img": "q13.png"
   },
   {
@@ -654,7 +654,7 @@ const lilliputBank = [
         "points": 1
       }
     ],
-    "axis": 1,
+    "axis": 4,
     "img": "q14.png"
   },
   {
@@ -701,7 +701,7 @@ const lilliputBank = [
         "points": 2
       }
     ],
-    "axis": 2,
+    "axis": 0,
     "img": "q15.png"
   },
   {
@@ -748,7 +748,7 @@ const lilliputBank = [
         "points": 0
       }
     ],
-    "axis": 3,
+    "axis": 1,
     "img": "q16.png"
   },
   {
@@ -757,45 +757,45 @@ const lilliputBank = [
       "两种编帆方法"
     ],
     "story": [
-      "Two weavers offer different patterns for a sail that must hold in a gust.",
-      "两位织工各自提出一种织法，船帆需要经得住阵风。"
+      "Two weavers bring checked and striped samples. The crew needs a sail it can recognise from shore.",
+      "两位织工带来了方格和条纹样布。船员想让岸上的人一眼认出自己的帆。"
     ],
     "options": [
       {
         "label": [
-          "Ask how each weave developed.",
-          "询问两种织法的来历。"
+          "Copy the fleet’s usual pattern.",
+          "沿用船队惯用的图案。"
         ],
         "feedback": [
-          "You hear how the weavers adapted to different seas.",
-          "你听到了织工们如何适应不同海况。"
+          "The new sail blends into the fleet at the quay.",
+          "新帆和码头上其他船帆融在一起。"
         ],
         "points": 0
       },
       {
         "label": [
-          "Try both swatches in wind.",
-          "让两块样布同时迎风。"
+          "Arrange the two weaves into a crest.",
+          "把两种纹样拼成船徽。"
         ],
         "feedback": [
-          "One holds its shape; the other flexes without tearing.",
-          "一块保持形状，另一块弯曲却未撕裂。"
+          "From shore, the checked bow and striped wings read as one emblem.",
+          "从岸上看，格纹船头和条纹双翼组成了一个完整的船徽。"
         ],
         "points": 2
       },
       {
         "label": [
-          "Choose the common weave.",
-          "采用常见织法。"
+          "Add a contrasting stripe to the edge.",
+          "在帆边加一道对比条纹。"
         ],
         "feedback": [
-          "The familiar sail is ready while the other remains untested.",
-          "熟悉的船帆制成了，另一种织法尚未测试。"
+          "The contrasting edge makes the sail easier to pick out.",
+          "对比鲜明的帆边让人更容易辨认这艘船。"
         ],
         "points": 1
       }
     ],
-    "axis": 4,
+    "axis": 5,
     "img": "q17.png"
   },
   {
@@ -817,7 +817,7 @@ const lilliputBank = [
           "The difference reveals an offset before the race began.",
           "读数差显示误差在开跑前就已产生。"
         ],
-        "points": 1
+        "points": 2
       },
       {
         "label": [
@@ -839,10 +839,10 @@ const lilliputBank = [
           "A second timed run uses the same reference for both lanes.",
           "第二次计时中，两条跑道使用了同一基准。"
         ],
-        "points": 2
+        "points": 1
       }
     ],
-    "axis": 5,
+    "axis": 3,
     "img": "q18.png"
   }
 ];

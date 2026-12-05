@@ -1,12 +1,12 @@
 'use strict';
 const gradeSubjects=['语文','数学','外语','物理','化学','生物','历史','地理','政治'];
 const studyPaths=[
- ['Engineering & technology','工程与技术类',[[2,1],[2,1],[1,2]],[1,3],'机械工程、自动化、电子信息工程'],
- ['Design & the built environment','设计与建成环境类',[[1,4],[1,4],[1,0]],[1,7],'工业设计、建筑学、城乡规划'],
- ['Life & environmental sciences','生命与环境科学类',[[0,4],[0,5],[4,2]],[4,5],'生物科学、生态学、环境科学'],
- ['Society & communication','社会科学与传播类',[[3,0],[3,0],[3,0]],[0,6],'社会学、传播学、公共关系学'],
- ['Business & management','经管类',[[3,5],[1,3],[1,3]],[1,2],'工商管理、经济学、供应链管理'],
- ['Mathematical sciences','数学与基础科学类',[[5,0],[0,5],[1,4]],[1,3],'数学与应用数学、统计学、物理学']
+ ['Engineering & technology','工程与技术类',[[0,3],[2,1],[1,2]],[1,3],'机械工程、自动化、电子信息工程'],
+ ['Design & the built environment','设计与建成环境类',[[5,4],[1,4],[1,0]],[1,7],'工业设计、建筑学、城乡规划'],
+ ['Life & environmental sciences','生命与环境科学类',[[2,3],[0,5],[4,2]],[4,5],'生物科学、生态学、环境科学'],
+ ['Society & communication','社会科学与传播类',[[1,5],[3,0],[3,0]],[0,6],'社会学、传播学、公共关系学'],
+ ['Business & management','经管类',[[1,4],[1,3],[1,3]],[1,2],'工商管理、经济学、供应链管理'],
+ ['Mathematical sciences','数学与基础科学类',[[3,2],[0,5],[1,4]],[1,3],'数学与应用数学、统计学、物理学']
 ];
 const schoolBands=[[494,499],[500,549],[550,579],[580,609],[610,639],[640,669],[670,750]].map(([min,max])=>({min,max}));
 const filingSource='<a class="grad-more" href="https://www.zjzs.net/art/2026/7/21/art_45_12550.html" target="_blank" rel="noopener">浙江省教育考试院 ↗</a>';
@@ -19,7 +19,7 @@ let previewExamTotal=618;
 let visitExamTotal=null;
 const voyageOrder=Object.keys(voyageAxes);
 const mean=values=>values.reduce((a,b)=>a+b,0)/values.length;
-const demoYears=[[5,5,3,4,6,3],[2,5,2,4,2,2],[2,5,2,4,2,2]];
+const demoYears=[[3,4,5,3,5,6],[2,5,2,4,2,2],[2,5,2,4,2,2]];
 const demoGrades=[[82,90,84,91,84,79,76,89,80],[84,92,86,92,86,null,null,90,null],[85,94,88,93,88,null,null,91,null]];
 let visitGrades=Array.from({length:3},()=>Array(9).fill(null));
 let previewGrades=demoGrades.map(row=>[...row]);

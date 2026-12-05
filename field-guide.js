@@ -10,7 +10,7 @@ const encounters={
  [1,'Lay out two possible flight schedules.','Two timetables','Pilots compare the two schedules and find a shared landing window.'],
  [5,'Agree on a landing checklist.','Clear to land','Both workshops now wait for the same signal before moving a glider.']]]};
 const voyageAxes={
- festival:[['Research','研究'],['Design','设计'],['Implementation','实施'],['Communication','沟通'],['Openness','开放性'],['Standards','规范']],
+ festival:[['Hands-on making','动手实现'],['Communication & collaboration','沟通协作'],['Observation & analysis','观察分析'],['Analytical reasoning','分析推理'],['Organisation & planning','组织规划'],['Creative expression','创意表达']],
  harbor:[['Job observation','岗位观察'],['Workflow planning','流程规划'],['Task execution','任务执行'],['Team handover','团队交接'],['Process improvement','流程改进'],['Quality checks','质量检查']],
  academy:[['Research framing','课题界定'],['Systems modelling','系统建模'],['Lab practice','实验操作'],['Scientific communication','学术表达'],['Hypothesis testing','假设检验'],['Lab protocols','实验规范']]
 };
@@ -28,7 +28,7 @@ const link=(s,k,primary=false)=>'<a class="'+(primary?'primary':'map-link')+'" h
 const title=(s,p='')=>'<h1>'+s+'</h1>'+(p?'<p class="deck">'+p+'</p>':'');
 function recordAction(land,letter){journal.current=land;const index='abc'.indexOf(letter);if(index<0)return;
  const id=recordKey(),r=journal.records[id]??{};
- const evidence={festival:[[0,2],[3,5],[2,4]],harbor:[[0,2],[3,0],[1,4]],academy:[[4,2],[1,5],[5,3]]};
+ const evidence={festival:[[2,4],[1,2],[0,3]],harbor:[[0,2],[3,0],[1,4]],academy:[[4,2],[1,5],[5,3]]};
  const [primary,secondary]=evidence[land][index];
  const scores=[2,2,2,2,2,2];scores[primary]=5;scores[secondary]=4;
  journal.records[id]={...r,land,term:journal.term,letter,scores};}
