@@ -51,11 +51,13 @@ function graduationPage(preview=false){
  field.innerHTML='<section class="grad">'+(preview?link('Start exploring','home'):link('Travel archive','archive'))+heading+
  (preview?'<p class="sample-label">Sample portfolio · 示例数据</p>':'')+
  '<div class="grad-spread"><div><div class="graduation-art"><img src="assets/academy.png" alt=""></div><table><caption>Three voyages · 三年六维记录（0–6）</caption><tbody>'+rows+'</tbody></table></div>'+
- '<div class="grad-guidance"><h2>Fields to explore <small>专业大类</small></h2>'+
- matches.slice(0,2).map(fieldCard).join('')+'<button class="grad-more" id="more-fields" aria-haspopup="dialog">View all fields · 查看全部方向 →</button>'+
- '<section class="grad-schools"><h2>Schools by score <small>分段院校</small></h2>'+
+ '<div class="grad-guidance"><section class="grad-fields"><div class="grad-section-heading"><h2>Fields to explore <small>专业大类</small></h2>'+
+ '<button class="grad-more" id="more-fields" aria-label="View all fields · 查看全部方向" aria-haspopup="dialog">View all · 查看全部 →</button></div>'+
+ matches.slice(0,2).map(fieldCard).join('')+'</section>'+
+ '<section class="grad-schools"><div class="grad-section-heading"><h2>Schools by score <small>分段院校</small></h2>'+
+ '<button class="grad-more" id="more-schools" aria-label="Browse all schools · 浏览全部院校" aria-haspopup="dialog">View all · 查看全部 →</button></div>'+
  (band?'<p class="school-band"><strong>'+band.min+'–'+band.max+'</strong> / 750 <small>最近模考 '+examTotal+' 分</small></p><p class="school-names">'+nearbyPrograms(examTotal,band).map(([school,major,score])=>esc(school)+' · '+esc(major)+' '+score+' 分').join('<br>')+'</p>':'<p>'+(examTotal===null?'录入最近一次模考总分后，可查看对应分段。':'最近模考 '+examTotal+' 分。可浏览浙江一段已公布的投档记录。')+'</p>')+
- '<button class="grad-more" id="more-schools" aria-haspopup="dialog">Browse all schools · 浏览全部院校 →</button><p class="grad-note">2026 浙江普通类一段 · 分数为专业投档线。 '+filingSource+'</p></section>'+
+ '<p class="grad-note">2026 浙江普通类一段 · 分数为专业投档线。 '+filingSource+'</p></section>'+
  '<button id="edit-grades" class="primary">Edit exam record · 编辑成绩</button></div></div></section>';
  function directory(button,title,content){
   const dialog=document.createElement('dialog');

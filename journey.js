@@ -270,7 +270,7 @@ function initialVisit(){
     recordAction('harbor','a');
     Object.assign(current(),{placed:true,method:0,preview:true});
   }
-  url.hash=showNotes?'notes':showResults?'results':'home';
+  if(url.hash!=='#graduation-example')url.hash=showNotes?'notes':showResults?'results':'home';
   history.replaceState(null,'',url);
 }
 initialVisit();
