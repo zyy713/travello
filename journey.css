@@ -212,20 +212,35 @@ main:has(#wardrobe:not([hidden])),#wardrobe:not([hidden]){display:flex;flex-dire
 .outcome-nav button{text-align:right;font:inherit;font-size:14px;padding:6px}
 .outcome-page small[lang]{display:block;font-size:12px;line-height:1.5;margin-top:3px}
 .outcome-controls{display:grid;grid-template-columns:minmax(0,1fr) var(--scenario-button-width);max-width:446px;margin-top:clamp(28px,7vw,110px);align-items:stretch}
-.outcome-controls a,.outcome-controls .primary,.claim-layout .primary,#field-form .primary,.grad-guidance #edit-grades{box-sizing:border-box;width:100%;min-width:0;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:9px 8px;text-align:center;border-radius:4px;font-size:20px;line-height:1.4;text-decoration:none}
-.outcome-controls a{background:#e5e9e8;color:#353c3a}
-.outcome-controls .primary,.claim-layout .primary,#field-form .primary,.grad-guidance #edit-grades{
+.outcome-controls a,
+:is(.outcome-controls,.claim-layout,.grad-guidance,#field-form,#toolkit,#aftermath,
+    .encounter:has(.actions),body:is([data-route="task"],[data-route="review"],[data-route="filed"]) #field) .primary{
+  box-sizing:border-box;
   width:min(100%,var(--scenario-button-width));
+  min-width:0;
+  height:74px;
+  min-height:74px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
   align-self:center;
+  justify-content:center;
+  gap:3px;
+  padding:0 8px;
+  text-align:center;
+  border-radius:4px;
+  font-size:var(--scenario-button-type,20px);
+  line-height:1.25;
+  text-decoration:none;
 }
-.outcome-controls small[lang],#edit-grades small[lang],.claim-layout .primary::after,#field-form .primary::after{
+.outcome-controls a{width:100%;align-self:stretch;background:#e5e9e8;color:#353c3a}
+.outcome-controls small[lang],#edit-grades small[lang],
+:is(.claim-layout,#toolkit,#aftermath,#field-form,body:is([data-route="task"],[data-route="review"],[data-route="filed"]) #field) .primary::after{
   color:inherit;font:400 12px/1.5 "Travello Han",Inter,sans-serif;margin:0;
 }
 .outcome-controls :is(a,button):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media(max-width:500px){:root{--scenario-button-width:clamp(190px,50vw,258px)}}
-@media(max-width:899px){
-  .outcome-controls a,.outcome-controls .primary,.claim-layout .primary,#field-form .primary,.grad-guidance #edit-grades{font-size:16px}
-}
+@media(max-width:899px){:root{--scenario-button-type:16px}}
 .outcome-page .outcome-plate{position:relative;aspect-ratio:3/2;background-position:center;background-size:contain;background-repeat:no-repeat;overflow:visible}
 .outcome-plate .thinking-traveler{left:-8%;bottom:-10%;width:42%}
 #action-preview{position:fixed;width:min(480px,90vw);max-height:80vh;overflow:auto;border:1px solid #c5cfcd;border-radius:8px;padding:28px;background:white;color:#353c3a}
