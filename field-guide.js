@@ -57,7 +57,18 @@ function guideRoute(key){
  '<ul class="claim-methods">'+methods.map((m,i)=>'<li>'+mark(i)+'<span>'+m+'</span></li>').join('')+'</ul>'+link('Explore the methods','toolkit',true)+
  '</div><div class="claim-stage" role="img" aria-label="Your traveler raises an observation lens by the lunch queue"><img src="assets/lunch.png" alt=""></div></div>';}
  else if(key==='task'){html=title('The lunchtime queue','Investigate one school lunch period. Find where the line slows, what happens there and one change worth testing.')+'<label class="fieldlabel">Field method<select id="selected-method">'+methods.map((m,i)=>'<option value="'+i+'" '+(i===(r.method??0)?'selected':'')+'>'+m+'</option>').join('')+'</select></label>'+link('Start field notes','notes',true);}
- else if(key==='notes'){html=title('Field notes',methods[r.method??0]+' · The lunchtime queue')+'<form id="field-form">'+[['process','What did you observe?'],['finding','What did you discover?'],['next','What would you try next?']].map(([k,label])=>'<label class="fieldlabel">'+label+'<textarea required maxlength="2000" name="'+k+'">'+esc(r.draft?.[k])+'</textarea></label>').join('')+'<button class="primary">Review submission</button><small>Your draft is kept for this visit.</small></form>';}
+ else if(key==='notes'){
+   const prompts=[['process','What did you observe?'],['finding','What did you discover?'],['next','What would you try next?']];
+   const inputs=prompts.map(([name,label])=>'<label class="fieldlabel">'+label+'<textarea required maxlength="2000" name="'+name+'">'+esc(r.draft?.[name])+'</textarea></label>').join('');
+   html='<div class="field-notes-layout"><div class="field-notes-heading">'+title('Field notes',methods[r.method??0]+' · The lunchtime queue')+'</div>'+
+     '<div class="field-notes-scene" role="img" aria-label="A traveler writes beside the lunchtime queue, with three completed observation sheets on the ground.">'+
+     '<img src="assets/lunch.png" width="1536" height="1024" alt="">'+
+     '<svg class="scattered-notes" viewBox="0 0 160 44" aria-hidden="true" fill="none" stroke-linejoin="round">'+
+     '<g transform="translate(5 12) rotate(-12)"><path d="M1 4 32 0 42 19 9 24Z" fill="#fffaf2" stroke="#40413e"/><path d="m8 8 11-2" stroke="#b83c30" stroke-width="2"/><path d="m10 12 18-3m-16 7 13-2" stroke="#40413e"/></g>'+
+     '<g transform="translate(64 4) rotate(9)"><path d="m0 3 28-3 10 15-30 5Z" fill="#fffefa" stroke="#40413e"/><path d="m7 7 11-2" stroke="#78afc2" stroke-width="2"/><path d="m9 11 16-3m-14 6 9-1" stroke="#40413e"/></g>'+
+     '<g transform="translate(104 24) rotate(-5)"><path d="m0 1 34 1 10 12-38 3Z" fill="#fffaf2" stroke="#40413e"/><path d="m7 5 9 .2" stroke="#b83c30" stroke-width="2"/><path d="m10 9 21-.4m-19 4 13-.6" stroke="#40413e"/></g></svg></div>'+
+     '<form id="field-form">'+inputs+'<button class="primary">Review submission</button><small>Your draft is kept for this visit.</small></form></div>';
+ }
  else if(key==='review'&&r.draft?.finding){html=title('Review your field report',methods[r.method??0])+['process','finding','next'].map((k,i)=>'<article class="ledger"><strong>'+['Observation','Finding','Next step'][i]+'</strong><p>'+esc(r.draft[k])+'</p></article>').join('')+'<div class="action-pair"><button class="primary" id="submit-report">File in travel archive</button>'+link('Edit field notes','notes')+'</div>';}
  else if(key==='filed'&&r.submitted){html=title('Filed in your archive','Your field report is saved with the Brobdingnag round.')+link('Open travel archive','archive',true);}
  else html=title('Field report')+link('Continue field notes','notes',true);

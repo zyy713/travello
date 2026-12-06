@@ -121,12 +121,13 @@ function drawTraveler(canvas,look,phase,rest,lift=0,thinking=null){
 let thinker=null,thinkerFrame=0,thinkingStart=0,thinkingLook=null;
 function setScenarioTraveler(page,key){
   thinker=null;
-  const writing=Boolean(document.querySelector('#'+page+' .outcome-page'));
+  const notes=key==='notes'&&document.querySelector('#field .field-notes-scene');
+  const writing=Boolean(notes||document.querySelector('#'+page+' .outcome-page'));
   const placing=key==='results'&&document.querySelector('#'+page+' .placing-stage');
   const equipped=key==='claim'&&document.querySelector('#field .claim-stage');
   const graduate=key.startsWith('graduation')&&document.querySelector('#field .graduation-art');
   if(!graduate&&!equipped&&!placing&&!writing&&(!Object.hasOwn(lands,key)||!canEnter(key)||!document.querySelector('#'+page+' .actions')))return;
-  const art=graduate||equipped||placing||document.querySelector('#'+page+' .island-art');
+  const art=notes||graduate||equipped||placing||document.querySelector('#'+page+' .island-art');
   thinker=art.querySelector('canvas')??document.createElement('canvas');
   thinker.dataset.pose=graduate?'graduate':equipped?'equipped':placing?'placing':writing?'writing':'thinking';
   thinker.className='thinking-traveler';thinker.setAttribute('aria-hidden','true');
@@ -247,6 +248,7 @@ $('#save').onclick=()=>{savedLook={...choice};$('#status').textContent='Saved fo
 function initialVisit(){
   const url=new URL(location.href);
   const previewId='lilliput-results-dec05';
+  const showNotes=url.searchParams.get('preview')==='field-notes';
   let showResults=false;
   if(url.searchParams.get('preview')===previewId){
     try{
@@ -259,12 +261,16 @@ function initialVisit(){
     }
     url.searchParams.delete('preview');
   }
-  if(showResults){
+  if(showResults||showNotes){
     const answers=[0,1,2,2,0,1,0,1,2,0,2,2,1,2,2,0,1,0];
     journal.lilliput={[journal.term]:{answers:[...answers],index:17,pending:null}};
     journal.records[recordKey()]={land:'festival',term:journal.term,answers,scores:scoreLilliput(answers),preview:true};
   }
-  url.hash=showResults?'results':'home';
+  if(showNotes){
+    recordAction('harbor','a');
+    Object.assign(current(),{placed:true,method:0,preview:true});
+  }
+  url.hash=showNotes?'notes':showResults?'results':'home';
   history.replaceState(null,'',url);
 }
 initialVisit();

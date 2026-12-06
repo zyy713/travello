@@ -180,7 +180,7 @@ function updateCaptions(){
   }
   const page=location.hash.slice(1);
   document.body.dataset.route=page;
-  const sidePages=['task','notes','review','filed','archive','compare'];
+  const sidePages=['task','review','filed','archive','compare'];
   const field=document.querySelector('#field');
   if(!field.hidden&&sidePages.includes(page)&&!field.querySelector('.editorial-plate')){
     const pic=document.createElement('img');pic.className='editorial-plate';pic.alt='';pic.src='assets/'+(page==='archive'||page==='compare'?journal.current:'lunch')+'.png';
