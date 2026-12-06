@@ -37,6 +37,14 @@ function radar(record,spokes=false){const scores=record.scores;const pt=(i,r)=>[
  return '<svg class="radar" role="img" aria-label="Six-axis token positions, clockwise from ' +voyageAxes[record.land][0][0]+'" viewBox="0 0 300 300">'+Array.from({length:6},(_,i)=>'<polygon points="'+poly(Array(6).fill((i+1)*20))+'" fill="none" stroke="#b6cbd2"/>').join('')+scores.map((n,i)=>'<path d="M150 150 L'+pt(i,120)+'" stroke="#94b3bf"/>').join('')+(spokes?scores.map((n,i)=>'<path d="M150 150 L'+pt(i,n*20)+'" stroke="#b83c30" stroke-width="3"/>').join(''):'<polygon points="'+poly(scores.map(n=>n*20))+'" fill="#85b9cb" fill-opacity=".3" stroke="#b83c30" stroke-width="2"/>')+scores.map((n,i)=>{const [cx,cy]=pt(i,n*20).split(',');return '<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="#b83c30"/>'}).join('')+'</svg>';}
 const scoresList=r=>'<ol class="scorelist">'+voyageAxes[r.land].map(([en,zh],i)=>'<li><span data-bilingual>'+en+' · '+zh+'</span><strong>'+r.scores[i]+'</strong></li>').join('')+'</ol>';
 const el=id=>document.getElementById(id);
+function fieldToolReminder(selected){
+  const cards=methods.map((method,i)=>
+    '<li'+(i===selected?' aria-current="true"':'')+'>'+mark(i)+'<span>'+method+'</span></li>'
+  ).join('');
+  const tip=el('toolkit').querySelectorAll('.method-list details p')[selected].textContent;
+  return '<aside class="field-tool-reminder" aria-labelledby="field-tools-title">'+
+    '<h2 id="field-tools-title">Field toolkit</h2><ul>'+cards+'</ul><p>'+esc(tip)+'</p></aside>';
+}
 function guideRoute(key){
  if(key==='festival'){journal.current='festival';}
  if(key==='graduation'||key==='graduation-example')return graduationPage(key==='graduation-example');
@@ -67,7 +75,7 @@ function guideRoute(key){
      '<g transform="translate(5 12) rotate(-12)"><path d="M1 4 32 0 42 19 9 24Z" fill="#fffaf2" stroke="#40413e"/><path d="m8 8 11-2" stroke="#b83c30" stroke-width="2"/><path d="m10 12 18-3m-16 7 13-2" stroke="#40413e"/></g>'+
      '<g transform="translate(64 4) rotate(9)"><path d="m0 3 28-3 10 15-30 5Z" fill="#fffefa" stroke="#40413e"/><path d="m7 7 11-2" stroke="#78afc2" stroke-width="2"/><path d="m9 11 16-3m-14 6 9-1" stroke="#40413e"/></g>'+
      '<g transform="translate(104 24) rotate(-5)"><path d="m0 1 34 1 10 12-38 3Z" fill="#fffaf2" stroke="#40413e"/><path d="m7 5 9 .2" stroke="#b83c30" stroke-width="2"/><path d="m10 9 21-.4m-19 4 13-.6" stroke="#40413e"/></g></svg></div>'+
-     '<form id="field-form">'+inputs+'<button class="primary">Review submission</button></form></div>';
+     '<form id="field-form">'+fieldToolReminder(r.method??0)+inputs+'<button class="primary">Review submission</button></form></div>';
  }
  else if(key==='review'&&r.draft?.finding){html=title('Review your field report',methods[r.method??0])+['process','finding','next'].map((k,i)=>'<article class="ledger"><strong>'+['Observation','Finding','Next step'][i]+'</strong><p>'+esc(r.draft[k])+'</p></article>').join('')+'<div class="action-pair"><button class="primary" id="submit-report">File in travel archive</button>'+link('Edit field notes','notes')+'</div>';}
  else if(key==='filed'&&r.submitted){html=title('Filed in your archive','Your field report is saved with the Brobdingnag round.')+link('Open travel archive','archive',true);}

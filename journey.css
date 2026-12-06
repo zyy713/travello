@@ -400,6 +400,41 @@ main:has(#wardrobe:not([hidden])),#wardrobe:not([hidden]){display:flex;flex-dire
   gap:clamp(12px,1.8dvh,18px);
   min-width:0;
 }
+.field-tool-reminder{
+  container-type:inline-size;
+  padding:10px 12px;
+  background:#f3f7f8;
+  border-top:2px solid var(--sky);
+}
+.field-tool-reminder h2{
+  margin:0 0 6px;
+  font:600 1rem/1.3 "Travello Han",Inter,Arial,sans-serif;
+  letter-spacing:normal;
+}
+.field-tool-reminder h2[data-zh]::after{display:inline-block;margin:0 0 0 .65em}
+.field-tool-reminder ul{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:4px 8px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.field-tool-reminder li{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 4px;
+  font-size:.8125rem;
+  line-height:1.25;
+  overflow-wrap:anywhere;
+}
+.field-tool-reminder li[aria-current]{background:#fff;font-weight:700;box-shadow:inset 2px 0 var(--red)}
+.field-tool-reminder .print{zoom:.58}
+.field-tool-reminder li [data-zh]::after{margin:1px 0 0;font-size:.75rem;line-height:1.2}
+.field-tool-reminder p{margin:7px 0 0;color:var(--ink);font-size:.875rem;line-height:1.4}
+.field-tool-reminder p[data-zh]::after{margin:2px 0 0}
+@container(max-width:425px){.field-tool-reminder ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #field-form .fieldlabel{
   display:grid;
   gap:6px;
@@ -444,4 +479,10 @@ main:has(#wardrobe:not([hidden])),#wardrobe:not([hidden]){display:flex;flex-dire
 @media(max-width:760px){
   .field-notes-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "scene" "form"}
   .field-notes-scene{width:min(100%,460px);justify-self:center}
+}
+
+@media(min-width:900px) and (max-height:900px){
+  .field-notes-heading .deck{margin:8px 0 12px}
+  #field-form{gap:10px}
+  #field-form .fieldlabel textarea{height:3.75rem}
 }
