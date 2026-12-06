@@ -138,7 +138,6 @@ What did you observe?|你观察到了什么？
 What did you discover?|你发现了什么？
 What would you try next?|下一步想尝试什么？
 Review submission|核对提交内容
-Your draft is kept for this visit.|本次访问期间保留草稿。
 Review your field report|核对调研报告
 Finding|发现
 Next step|下一步

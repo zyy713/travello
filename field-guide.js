@@ -67,7 +67,7 @@ function guideRoute(key){
      '<g transform="translate(5 12) rotate(-12)"><path d="M1 4 32 0 42 19 9 24Z" fill="#fffaf2" stroke="#40413e"/><path d="m8 8 11-2" stroke="#b83c30" stroke-width="2"/><path d="m10 12 18-3m-16 7 13-2" stroke="#40413e"/></g>'+
      '<g transform="translate(64 4) rotate(9)"><path d="m0 3 28-3 10 15-30 5Z" fill="#fffefa" stroke="#40413e"/><path d="m7 7 11-2" stroke="#78afc2" stroke-width="2"/><path d="m9 11 16-3m-14 6 9-1" stroke="#40413e"/></g>'+
      '<g transform="translate(104 24) rotate(-5)"><path d="m0 1 34 1 10 12-38 3Z" fill="#fffaf2" stroke="#40413e"/><path d="m7 5 9 .2" stroke="#b83c30" stroke-width="2"/><path d="m10 9 21-.4m-19 4 13-.6" stroke="#40413e"/></g></svg></div>'+
-     '<form id="field-form">'+inputs+'<button class="primary">Review submission</button><small>Your draft is kept for this visit.</small></form></div>';
+     '<form id="field-form">'+inputs+'<button class="primary">Review submission</button></form></div>';
  }
  else if(key==='review'&&r.draft?.finding){html=title('Review your field report',methods[r.method??0])+['process','finding','next'].map((k,i)=>'<article class="ledger"><strong>'+['Observation','Finding','Next step'][i]+'</strong><p>'+esc(r.draft[k])+'</p></article>').join('')+'<div class="action-pair"><button class="primary" id="submit-report">File in travel archive</button>'+link('Edit field notes','notes')+'</div>';}
  else if(key==='filed'&&r.submitted){html=title('Filed in your archive','Your field report is saved with the Brobdingnag round.')+link('Open travel archive','archive',true);}

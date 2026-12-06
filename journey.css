@@ -303,15 +303,9 @@ main:has(#wardrobe:not([hidden])),#wardrobe:not([hidden]){display:flex;flex-dire
   .result-stage{height:clamp(180px,calc(100dvh - 426px),460px)}
   .chapter-route,.chapter-directory{width:min(100%,860px,calc((100dvh - 378px)*2.16))}
   body[data-route="board"] .scorelist{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
-  #field:has(#field-form) .fieldlabel{display:block}
-  #field-form .field-caption{display:inline-block}
-  #field-form .field-caption[data-zh]::after{display:inline;margin-left:10px}
-  #field-form textarea{display:block;width:100%;margin-top:3px}
 }
 @media(min-width:900px) and (max-height:810px){
   .islands .island-art{height:clamp(120px,calc(100dvh - 528px),210px);margin-bottom:8px}
-  #field-form .fieldlabel{margin-block:4px}
-  #field-form .fieldlabel textarea{height:50px;min-height:50px}
 }
 @media(min-width:900px){body[data-route="board"] .encounter>.radar{max-height:calc(100dvh - 330px)}}
 @media(min-width:900px){
@@ -399,7 +393,43 @@ main:has(#wardrobe:not([hidden])),#wardrobe:not([hidden]){display:flex;flex-dire
   margin-top:12px;
 }
 .field-notes-heading{grid-area:heading}
-#field-form{grid-area:form}
+#field-form{
+  grid-area:form;
+  display:grid;
+  align-content:start;
+  gap:clamp(12px,1.8dvh,18px);
+  min-width:0;
+}
+#field-form .fieldlabel{
+  display:grid;
+  gap:6px;
+  width:100%;
+  margin:0;
+}
+#field-form .field-caption{line-height:1.4}
+#field-form .field-caption[data-zh]::after{
+  display:inline-block;
+  margin:0 0 0 .65em;
+  white-space:nowrap;
+}
+#field-form .fieldlabel textarea{
+  width:100%;
+  min-height:3.75rem;
+  height:clamp(3.75rem,8dvh,5rem);
+  padding:9px 12px;
+  border:1px solid #849ba2;
+  border-radius:4px;
+  background:#f8faf9;
+  color:var(--ink);
+  font:400 1rem/1.5 "Travello Han",Inter,Arial,sans-serif;
+  resize:vertical;
+}
+#field-form textarea:focus{
+  outline:2px solid var(--blue);
+  outline-offset:1px;
+  background:var(--paper);
+}
+#field-form .primary{justify-self:start;margin:0}
 .field-notes-scene{
   grid-area:scene;
   position:relative;
