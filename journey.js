@@ -248,7 +248,8 @@ $('#save').onclick=()=>{savedLook={...choice};$('#status').textContent='Saved fo
 function initialVisit(){
   const url=new URL(location.href);
   const previewId='lilliput-results-dec05';
-  const showNotes=url.searchParams.get('preview')==='field-notes';
+  const preview=url.searchParams.get('preview');
+  const fieldPreview=preview==='field-notes'?'notes':preview==='field-toolkit'?'claim':null;
   let showResults=false;
   if(url.searchParams.get('preview')===previewId){
     try{
@@ -261,16 +262,16 @@ function initialVisit(){
     }
     url.searchParams.delete('preview');
   }
-  if(showResults||showNotes){
+  if(showResults||fieldPreview){
     const answers=[0,1,2,2,0,1,0,1,2,0,2,2,1,2,2,0,1,0];
     journal.lilliput={[journal.term]:{answers:[...answers],index:17,pending:null}};
     journal.records[recordKey()]={land:'festival',term:journal.term,answers,scores:scoreLilliput(answers),preview:true};
   }
-  if(showNotes){
+  if(fieldPreview){
     recordAction('harbor','a');
     Object.assign(current(),{placed:true,method:0,preview:true});
   }
-  if(url.hash!=='#graduation-example')url.hash=showNotes?'notes':showResults?'results':'home';
+  if(url.hash!=='#graduation-example')url.hash=fieldPreview||(showResults?'results':'home');
   history.replaceState(null,'',url);
 }
 initialVisit();
