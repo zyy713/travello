@@ -395,6 +395,12 @@ main:has(#wardrobe:not([hidden])),#wardrobe:not([hidden]){display:flex;flex-dire
 .grad td{font-size:18px}
 .grad td small{margin-bottom:2px}
 .grad table caption{font-size:16px}
+@media(min-width:761px){
+  .grad-spread{align-items:stretch}
+  .grad-spread>div:first-child{display:flex;flex-direction:column}
+  .graduation-art{flex:1 0 auto}
+  .grad-guidance{align-content:space-between}
+}
 @media(min-width:900px){
   .grad h1 small{font-size:16px;margin-left:clamp(16px,2vw,32px)}
   .grad-spread{column-gap:clamp(28px,4vw,68px);margin-top:clamp(6px,1.3dvh,16px)}
