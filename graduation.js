@@ -58,7 +58,7 @@ function graduationPage(preview=false){
  '<button class="grad-more" id="more-schools" aria-label="Browse all schools · 浏览全部院校" aria-haspopup="dialog">View all · 查看全部 →</button></div>'+
  (band?'<p class="school-band"><strong>'+band.min+'–'+band.max+'</strong> / 750 <small>最近模考 '+examTotal+' 分</small></p><p class="school-names">'+nearbyPrograms(examTotal,band).map(([school,major,score])=>esc(school)+' · '+esc(major)+' '+score+' 分').join('<br>')+'</p>':'<p>'+(examTotal===null?'录入最近一次模考总分后，可查看对应分段。':'最近模考 '+examTotal+' 分。可浏览浙江一段已公布的投档记录。')+'</p>')+
  '<p class="grad-note">2026 浙江普通类一段 · 分数为专业投档线。 '+filingSource+'</p></section>'+
- '<button id="edit-grades" class="primary">Edit exam record · 编辑成绩</button></div></div></section>';
+ '<button id="edit-grades" class="primary">Edit exam record<small lang="zh">编辑成绩</small></button></div></div></section>';
  function directory(button,title,content){
   const dialog=document.createElement('dialog');
   dialog.className='voyage-panel grad-directory';

@@ -3,6 +3,7 @@
 @font-face{font-family:Instrument Serif;src:url(assets/InstrumentSerif-Italic.ttf) format("truetype");font-style:italic;font-display:swap}
 @font-face{font-family:Inter;src:url(assets/Inter.ttf) format("truetype");font-weight:100 900;font-display:swap}
 :root{
+  --scenario-button-width:clamp(190px,calc(24vw - 12px),280px);
   --ink:#202d30;--muted:#506268;--blue:#2d6077;--sky:#84bbce;--red:#b83c30;
   --rule:#b6cbd2;--paper:#fff;--display:"Travello Han","Instrument Serif",Georgia,serif;
   color:var(--ink);background:var(--paper);font:16px/1.5 "Travello Han",Inter,Arial,sans-serif;
@@ -210,12 +211,21 @@ main:has(#wardrobe:not([hidden])),#wardrobe:not([hidden]){display:flex;flex-dire
 .outcome-nav a{font-size:28px;padding:4px 12px 4px 0}
 .outcome-nav button{text-align:right;font:inherit;font-size:14px;padding:6px}
 .outcome-page small[lang]{display:block;font-size:12px;line-height:1.5;margin-top:3px}
-.outcome-controls{display:grid;grid-template-columns:minmax(0,150fr) minmax(0,280fr);max-width:446px;margin-top:clamp(28px,7vw,110px);align-items:stretch}
-.outcome-controls a,.outcome-controls .primary{box-sizing:border-box;width:100%;min-width:0;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:9px 8px;text-align:center;border-radius:4px;font-size:20px;line-height:1.4;text-decoration:none}
+.outcome-controls{display:grid;grid-template-columns:minmax(0,1fr) var(--scenario-button-width);max-width:446px;margin-top:clamp(28px,7vw,110px);align-items:stretch}
+.outcome-controls a,.outcome-controls .primary,.claim-layout .primary,#field-form .primary,.grad-guidance #edit-grades{box-sizing:border-box;width:100%;min-width:0;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:9px 8px;text-align:center;border-radius:4px;font-size:20px;line-height:1.4;text-decoration:none}
 .outcome-controls a{background:#e5e9e8;color:#353c3a}
-.outcome-controls small[lang]{margin-top:0}
+.outcome-controls .primary,.claim-layout .primary,#field-form .primary,.grad-guidance #edit-grades{
+  width:min(100%,var(--scenario-button-width));
+  align-self:center;
+}
+.outcome-controls small[lang],#edit-grades small[lang],.claim-layout .primary::after,#field-form .primary::after{
+  color:inherit;font:400 12px/1.5 "Travello Han",Inter,sans-serif;margin:0;
+}
 .outcome-controls :is(a,button):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-@media(max-width:500px){.outcome-controls{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.outcome-controls a,.outcome-controls .primary{font-size:16px}}
+@media(max-width:500px){:root{--scenario-button-width:clamp(190px,50vw,258px)}}
+@media(max-width:899px){
+  .outcome-controls a,.outcome-controls .primary,.claim-layout .primary,#field-form .primary,.grad-guidance #edit-grades{font-size:16px}
+}
 .outcome-page .outcome-plate{position:relative;aspect-ratio:3/2;background-position:center;background-size:contain;background-repeat:no-repeat;overflow:visible}
 .outcome-plate .thinking-traveler{left:-8%;bottom:-10%;width:42%}
 #action-preview{position:fixed;width:min(480px,90vw);max-height:80vh;overflow:auto;border:1px solid #c5cfcd;border-radius:8px;padding:28px;background:white;color:#353c3a}
@@ -399,9 +409,11 @@ main:has(#wardrobe:not([hidden])),#wardrobe:not([hidden]){display:flex;flex-dire
   .grad .sample-label{display:inline-block;margin-left:12px}
   .grad .map-link{display:table}
   .grad-spread{margin-top:4px}
-  .grad-guidance{gap:9px}
-  .grad-guidance article{padding-block:6px}
-  .grad-guidance .primary{min-height:44px;padding-block:7px}
+  .grad-guidance{gap:6px}
+  .grad-guidance article{padding-block:5px}
+  .grad-guidance article p{margin-top:1px}
+  .grad-schools>p{margin-top:2px}
+
 }
 @media(max-width:760px){
   .grad-spread{row-gap:24px}
